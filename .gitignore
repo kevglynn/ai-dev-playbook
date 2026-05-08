@@ -18,6 +18,10 @@ __pycache__/
 # IDE / tooling
 .sfdx/
 
+# sync-rules.sh backup files
+claude/rules/*.bak
+sandbox/project/.claude/rules/*.bak
+
 # Local scripts and artifacts
 dev-server.sh
 run.sh

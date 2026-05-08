@@ -288,9 +288,15 @@ echo ""
 echo "Sync targets:"
 
 TARGETS_FILE="$HOME/.playbook-sync-targets"
+has_beads=false
+[ -d "$PROJECT_ROOT/.beads" ] || [ -d "$PROJECT_ROOT/.dolt" ] && has_beads=true
+
 if [ -f "$TARGETS_FILE" ]; then
   if grep -qF "$PROJECT_ROOT" "$TARGETS_FILE" 2>/dev/null; then
     check_pass "Project is in ~/.playbook-sync-targets"
+  elif $has_beads; then
+    check_fail "Beads project not in ~/.playbook-sync-targets — rules will drift silently" \
+      "bash \"$PLAYBOOK_ROOT/scripts/playbook-init.sh\" --tool cursor|claude|both"
   else
     check_fail "Project not in ~/.playbook-sync-targets" "echo \"$PROJECT_ROOT\" >> ~/.playbook-sync-targets"
   fi
