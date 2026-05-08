@@ -2,6 +2,33 @@
 
 All notable changes to the playbook rules and scripts. Format: date, affected files, what changed.
 
+## 2026-05-08 — v1.1.0
+
+### Rules
+- **session-lifecycle.mdc** (NEW): Extracted mandatory session start/close protocol into its own rule. Agents must run `bd prime`, `bd show --current`, and `bd ready` at session start — no exceptions. TodoWrite, CreatePlan, TaskCreate, and markdown checklists are explicitly banned for task tracking by tool name. Knowledge capture (`bd remember`) is a mandatory session-close checkpoint. Addresses a regression where agents in bootstrapped projects were ignoring beads workflow entirely.
+- **operating-model.mdc**: Session lifecycle section replaced with cross-reference to the new standalone rule. Anti-TodoWrite directive strengthened (names banned tools explicitly). Added "Mid-flight epic management" section: stuck/deferred children protocol, scope expansion guidance (split at >7 children), epic close now requires success criteria verification (not just child count). Fixed `bd create --graph` JSON example to match actual CLI schema (`nodes`/`edges`, not `epic`/`beads`).
+- **bead-completion.mdc**: Epic close evidence policy strengthened — verify each success criterion is met by closed children's outcomes, create follow-up beads for unmet criteria.
+
+### Scripts
+- **playbook-init.sh**: Now installs `.github/pull_request_template.md` with `Assisted-by` AI disclosure section (required by the Agentic Covenant). Respects existing templates.
+- **playbook-doctor.sh**: Detects beads projects missing from `~/.playbook-sync-targets` and emits specific warning ("rules will drift silently") with remediation pointing to `playbook-init.sh`. Previously gave a generic "not in sync targets" message that didn't connect to beads risk.
+
+### Bug Fixes
+- **auto-recall.sh**: Guards `provision-memory.sh` source call. When the helper is missing (partial install), now emits "Memory Bootstrap Failed" instead of falsely claiming "Memory System Bootstrapped." Stderr is clean (no "No such file" or "command not found" noise).
+- **.gitignore**: Added `*.bak` patterns for `claude/rules/` and `sandbox/` directories. Removed 5 residual `.bak` files created by `sync-rules.sh`.
+
+### Skills
+- **skills/** (NEW): Shared skills library with `skills/README.md` explaining usage and contribution.
+- **skills/brainstorming/SKILL.md**: Structured pre-implementation exploration — WHAT before HOW. Beads-integrated decision capture.
+- **skills/systematic-debugging/SKILL.md**: Hypothesis-driven bug investigation. Prevents "change and pray" debugging. Integrates with pragmatic-tdd bug bead protocol.
+
+### Docs
+- **docs/adoption-guide.md** (NEW): Step-by-step guide for teams adopting the Agentic Covenant. Covers customization points (enforcement contact, rate limits, scope), PR template setup, CONTRIBUTING.md integration, and bulk rollout across sync targets.
+- **templates/pull_request_template.md** (NEW): PR template with Summary, Changes, Test Plan, and AI Disclosure (Assisted-by) sections.
+
+### Why
+Agent transcript analysis across multiple projects (dolt, beads-to-linear, herald) revealed 0% compliance with `bd prime` at session start and complete extinction of `bd remember`. Root cause: the session lifecycle protocol was buried in a 200+ line operating-model rule suffering from context dilution (57KB+ across 10 rule files). Extracting it into a short, standalone rule with explicit tool bans is the structural fix. The epic management additions close gaps found during a formal spike (ai-dev-playbook-zdq) — stuck epics, scope creep, and mechanical close-without-verification were all real scenarios without guidance.
+
 ## 2026-04-27
 
 ### Beads v1.0.3 audit
@@ -78,51 +105,3 @@ The per-repo `agent-identity.mdc` rule has exactly one failure mode: it doesn't 
 
 ### Docs
 - **sandbox/WALKTHROUGH.md**: Added "Verify before continuing" gate after setup — tells users to run `bd list` and confirm `.beads/` is working before starting exercises. Prevents agents from falling back to unstructured mode if init failed.
-
-## 2026-04-15
-
-### Scripts
-- **sync-rules.sh**: Major hardening — partial failure resilience (per-target error trapping, summary at end), stale file cleanup (removes orphaned rules after renames), target validation (checks path exists before syncing), `--dry-run` mode (preview without writing), `--format all` (sync both cursor and claude in one invocation). Replaced `set -e` with per-command error handling. Added `--version TAG` for pinning to a specific git release and `--show-version` to print current version.
-- **sync-cursor-rules.sh**: Formally deprecated — prints migration instructions on every run. Still functions but directs users to `sync-rules.sh`.
-- **playbook-init.sh**: New one-command project setup. Copies rules, initializes beads, creates scratchpad, registers for sync. Supports `--tool cursor|claude|both` and `--stealth`.
-- **playbook-doctor.sh**: New setup validator. Checks rules (freshness + count), beads, scratchpad sections, sync targets, worktree hooks. CI-friendly exit code with fix commands for every failure.
-
-### Docs
-- **CONTRIBUTING.md**: New contributor guide — how to propose rule changes, the edit/sync/test cycle, `--check` and `--dry-run` testing, CHANGELOG protocol, versioning and release process, subagent descriptions, scorecard measurement guidance.
-- **sandbox/**: New guided onboarding exercise (45-60 min). Includes a minimal Python project, walkthrough covering Planner mode, Executor mode, session boundaries, and design docs. Teaches the full workflow by doing.
-- **docs/concepts.md**: New "Core Concepts" guide — the four components (beads, rules, Planner/Executor, scratchpad), how they work together, and the maturity model.
-- **QUICKSTART.md**: Rewritten around `playbook-init.sh`. One-command path front and center, manual steps in collapsible sections, added "What you just installed" table, cross-links to concepts and glossary.
-- **docs/confluence-orientation-draft.md**: Updated to reflect 8 rules (was 4), both tool formats, new scripts, and new cross-links.
-- **README.md**: Added `playbook-init.sh` and `playbook-doctor.sh` to scripts table. Added quick start section with one-command setup. Added Documentation table, Versioning section, sandbox and CONTRIBUTING links.
-- **docs/README.md**: Added Core Concepts and Quick Start as items #1–2 in reading order. Added Rule Effectiveness Scorecard to reference table.
-- **docs/glossary.md**: Added cross-link to concepts guide.
-- **docs/executive-summary.md**: Added cross-links to concepts guide and QUICKSTART.
-
-### Versioning
-- **VERSION**: Created at `1.0.0`. First tagged release of the playbook.
-
-## 2026-04-14
-
-### Rules
-- **operating-model.mdc**: Fixed rule hierarchy to name all 7 specialized rules (was missing worktree-awareness, multi-agent-review, agent-identity). Made `--suggest-next` optional in close command (was presented as mandatory). Added `bd dolt push` to session close protocol. Enhanced session start (4→7 steps) and close (3→6 steps) with memory review, human-flag check, in-progress checkpointing. Added status transition decision tree (7-row lookup table). Added error recovery section (4 failure scenarios). Added graph-based planning with `--graph` JSON example and decomposition heuristics. Replaced vague "run periodically" hygiene with per-session/per-milestone/pre-PR cadence tables. Added git conventions (commit messages, branch naming, force-push policy). Neutralized Cursor-specific scratchpad references for cross-tool parity.
-- **beads-quality.mdc**: Consolidated close evidence (defers to bead-completion.mdc for the authoritative type-evidence table). Added anti-pattern warnings (7 named patterns) and duplicate-aware creation protocol with escape hatch.
-- **multi-agent-review.mdc**: Added concrete review dispatch guidance per tool (Cursor, Claude Code, fallback).
-- **design-docs.mdc**: Added markdown template for design specs.
-- **worktree-awareness.mdc**: Neutralized Cursor-specific IDE hook reference; added CLI alternative.
-
-### Docs
-- **README.md**: Added `agent-identity.mdc` to rule table (was listing 7 of 8 rules).
-- **CHANGELOG.md**: Created (this file).
-
-### Scripts
-- **sync-rules.sh**: Fixed Windows `\r` line ending handling in config parsing.
-- **sync-cursor-rules.sh**: Same `\r` fix.
-
-## 2026-04-10
-
-### Rules
-- **operating-model.mdc**: Modernized for bd 1.0.0 — `--claim` replaces `--status=in_progress`, session lifecycle, query, graph, defer, hygiene.
-- **beads-quality.mdc**: Expanded type coverage, parent-child, ephemeral, validation config.
-- **bead-completion.mdc**: New type evidence table, close shortcuts, memory commands, note/comment.
-- **pragmatic-tdd.mdc**: Added spike, story, decision, milestone, epic type policies.
-- **worktree-awareness.mdc**: Native bd worktree commands, bd bootstrap, bd doctor --agent.
