@@ -306,6 +306,19 @@ if [ -f "$coc_src" ]; then
   fi
 fi
 
+pr_template_src="$PLAYBOOK_ROOT/templates/pull_request_template.md"
+pr_template_dest="$PROJECT_ROOT/.github/pull_request_template.md"
+
+if [ -f "$pr_template_src" ]; then
+  if [ -f "$pr_template_dest" ]; then
+    echo "✓ PR template already exists (not overwriting)"
+  else
+    mkdir -p "$PROJECT_ROOT/.github"
+    cp -f "$pr_template_src" "$pr_template_dest"
+    echo "✓ Copied PR template with Assisted-by disclosure"
+  fi
+fi
+
 # ---------- AGENTS.md (per-repo agent discovery) ----------
 #
 # AGENTS.md is a de-facto 2026 convention read by Cursor, Claude Code,
@@ -417,6 +430,7 @@ if $NO_HOOKS; then
 fi
 echo "  • Scratchpad for cross-session context"
 [ -f "$coc_dest" ] && echo "  • Agentic Covenant (CODE_OF_CONDUCT.md)"
+[ -f "$pr_template_dest" ] && echo "  • PR template with Assisted-by disclosure (.github/pull_request_template.md)"
 echo ""
 echo "Next steps:"
 echo "  1. Open this project in your editor"
