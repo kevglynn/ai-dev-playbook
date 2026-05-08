@@ -77,6 +77,12 @@ After creation: `bd graph <epic-id>` to visualize and verify dependency order be
 - Leaf beads: max 3 ACs. More than 3 usually means the bead is doing too many things.
 - Independent beads should not depend on each other — use `bd graph` to check for unnecessary serialization.
 
+**Mid-flight epic management (Planner responsibilities):**
+- After each child close, run `bd epic status <epic-id>` and report progress.
+- **Stuck children:** If a child is blocked or deferred and no other children remain, decide: (a) defer the epic to match, (b) extract the stuck child to a standalone bead and close the epic with adjusted success criteria, or (c) close the child as won't-do with rationale. Do not leave epics in limbo.
+- **Scope expansion:** If a new requirement would push an epic beyond 7 children, split the epic into two or create a sibling epic. Do not silently grow epics past the decomposition heuristic.
+- **Close = success criteria, not just child count.** Before closing an epic via `bd epic close-eligible`, verify the epic's success criteria are actually met — not just that all children are mechanically closed. If a success criterion is unmet despite all children closing, create a follow-up bead.
+
 ### Executor
 
 - Execute specific tasks: writing code, running tests, handling implementation details. Report progress or raise questions after milestones or blockers.
