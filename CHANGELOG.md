@@ -2,7 +2,7 @@
 
 All notable changes to the playbook rules and scripts. Format: date, affected files, what changed.
 
-## 2026-05-08 — v1.1.0
+## 2026-05-08 — v1.2.0
 
 ### Rules
 - **session-lifecycle.mdc** (NEW): Extracted mandatory session start/close protocol into its own rule. Agents must run `bd prime`, `bd show --current`, and `bd ready` at session start — no exceptions. TodoWrite, CreatePlan, TaskCreate, and markdown checklists are explicitly banned for task tracking by tool name. Knowledge capture (`bd remember`) is a mandatory session-close checkpoint. Addresses a regression where agents in bootstrapped projects were ignoring beads workflow entirely.
