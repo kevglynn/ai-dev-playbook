@@ -18,8 +18,6 @@ If `bd` is not installed or `.beads/` is missing, ask the user before proceeding
 
 ## Prohibited task tracking tools
 
-**Do NOT use TodoWrite, CreatePlan, TaskCreate, markdown checklists, or any IDE-native task tool for tracking work.** These tools do not persist across sessions and are invisible to other agents.
+**Do NOT use TodoWrite, CreatePlan, TaskCreate, markdown checklists, or any IDE-native task tool for tracking work.** These tools do not persist across sessions and are invisible to other agents. There are no exceptions — if work is worth tracking, it belongs in a bead.
 
 Use `bd create` to track tasks. Use `bd close` to mark them done. Beads is the single source of truth.
-
-The ONLY acceptable use of TodoWrite is for ephemeral within-turn scratch organization that will be captured in beads before the turn ends.

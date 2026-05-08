@@ -33,33 +33,38 @@ For breakdowns with 3+ beads, use `bd create --graph` to create the entire depen
 
 ```json
 {
-  "epic": {
-    "title": "Add loading indicators to beads-ui",
-    "type": "epic",
-    "description": "Tab switching shows misleading empty state during load.",
-    "success_criteria": "All tabs show loading state during data fetch."
-  },
-  "beads": [
+  "nodes": [
     {
-      "id": "store",
+      "key": "epic",
+      "title": "Add loading indicators to beads-ui",
+      "type": "epic",
+      "description": "Tab switching shows misleading empty state during load."
+    },
+    {
+      "key": "store",
       "title": "Track subscription loading state",
       "type": "task",
-      "acceptance": "Store exposes isLoading getter that is true while fetching."
+      "parent_key": "epic",
+      "description": "Store exposes isLoading getter that is true while fetching."
     },
     {
-      "id": "spinner",
+      "key": "spinner",
       "title": "Create loading spinner component",
       "type": "task",
-      "acceptance": "Spinner renders/unmounts based on boolean prop.",
-      "depends_on": []
+      "parent_key": "epic",
+      "description": "Spinner renders/unmounts based on boolean prop."
     },
     {
-      "id": "integrate",
+      "key": "integrate",
       "title": "Wire spinner into tab views",
       "type": "feature",
-      "acceptance": "Switching tabs shows spinner while loading. Empty state shows after load.",
-      "depends_on": ["store", "spinner"]
+      "parent_key": "epic",
+      "description": "Switching tabs shows spinner while loading. Empty state shows after load."
     }
+  ],
+  "edges": [
+    {"from_key": "integrate", "to_key": "store", "type": "blocks"},
+    {"from_key": "integrate", "to_key": "spinner", "type": "blocks"}
   ]
 }
 ```
