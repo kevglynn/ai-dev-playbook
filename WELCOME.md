@@ -146,7 +146,63 @@ Build these reflexes:
 
 ---
 
-## Step 8 — When you want to go deeper
+## Step 8 — Level-up pattern: multi-agent collaboration (advanced)
+
+> **Heads up: this pattern costs more — in both time and real dollars.** Save it for decisions where being wrong is expensive. **But you do need to learn it.** It's the skill that separates good agentic work from great agentic work.
+
+You've done the sandbox. You've shipped something with the day-to-day loop. Here's the pattern that takes you from "the agent gave me an answer" to "I'm confident the answer is right":
+
+**The pattern:** Before committing to a non-trivial decision or change, fan the work out to multiple agents in parallel — each with a different lens, or even a different underlying model — then have them synthesize their findings for you. **Don't move forward until they've convinced you.**
+
+The playbook formalizes this in the [`multi-agent-review`](cursor/rules/multi-agent-review.mdc) rule. Two flavors:
+
+- **Same-model, multi-lens** (cheaper): one model, three independent review passes with different framing — correctness, architecture, simplicity. Catches the blind spots of any single framing.
+- **Cross-model** (more expensive): the same change reviewed by different model families (Claude, GPT, Gemini, etc.). Different architectures have different blind spots — getting them to agree is strong signal.
+
+### When to use it
+
+- Architectural decisions or structural refactors
+- Anything touching shared components, auth, billing, or data integrity
+- Plans you're nervous about, or where the cost of being wrong is high
+- A code change that's about to ship to users you can't easily roll back
+
+### When NOT to use it
+
+- Daily small tasks (typo fixes, single-file edits, mechanical changes)
+- Reversible experiments or spikes
+- When you already did a similar review recently and nothing material has changed
+
+### The cost reality — be honest with yourself
+
+This pattern is genuinely expensive:
+
+- **Dollars:** Each parallel agent is real API cost. A 3-agent same-model review is roughly 3x a single pass. A cross-model review with paid frontier models on both sides can be 5-10x. This adds up *fast* if you make it your default.
+- **Time:** Synthesis isn't free. After the parallel runs return, you spend real effort triaging findings as Critical / Important / Minor before deciding what to fix.
+- **Cognitive overhead:** You read 3 reviews instead of 1. Without discipline, you'll cherry-pick the one you already agree with and ignore the rest — which gives you the worst of both worlds (high cost, no upside).
+
+Use it on things that matter. Don't burn it on routine work. The fastest way to lose trust in your own judgment is to over-apply this — you'll start second-guessing everything.
+
+### Try it
+
+When you have a substantive change you're nervous about, paste this:
+
+> Before I commit this, run a Tier 1 multi-agent review on the changes. Three parallel passes, each in independent context:
+>
+> 1. **code-reviewer lens:** correctness, edge cases, error paths, race conditions
+> 2. **architect-reviewer lens:** pattern consistency, component boundaries, reusability, architectural drift
+> 3. **simplify lens:** over-engineering, premature abstraction, dead code, gold-plating
+>
+> Don't let them see each other's findings until synthesis. Then triage everything as Critical / Important / Minor, and tell me which I must address before shipping. I won't move forward until I've read your synthesis and I'm convinced.
+
+For the highest-stakes work — architectural decisions, anything touching production data, structural refactors of shared code — escalate to a **Tier 2 cross-model review**: take the Tier 1 output and have a *different* model family critique it independently, then bring those findings back. The [`multi-agent-review`](cursor/rules/multi-agent-review.mdc) rule documents the full protocol.
+
+### The mental model that matters most
+
+The point isn't "more agents = better." The point is **adversarial collaboration**: forcing your agent's first-pass answer to survive scrutiny from independent perspectives before you act on it. Once you internalize this, you'll notice when an agent's single-pass answer feels too neat, and you'll instinctively ask for the council before you commit. That instinct is the skill.
+
+---
+
+## Step 9 — When you want to go deeper
 
 Read in this order, on your own time:
 
