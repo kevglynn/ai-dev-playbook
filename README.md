@@ -2,6 +2,8 @@
 
 AI-native development methodology — rules, skills, and scripts for working with coding agents across Cursor and Claude Code.
 
+> **Returning to coding after some time away?** Start with **[WELCOME.md](WELCOME.md)** — an agent-driven onboarding path designed for folks who used to code and want to come back as agent-native builders. Hand it to anyone you want to bring into this style of working.
+
 ## Point an agent at any repo
 
 The playbook is installed, set up, and used by agents. After a one-time per-machine install:
@@ -145,6 +147,7 @@ The setup script is pure shell (no `python3` or `bd` binary required). Validated
 
 | Document | Audience |
 |----------|---------|
+| [WELCOME.md](WELCOME.md) | Returning coders / first-time agent-native builders — prompt-driven onboarding |
 | [QUICKSTART.md](QUICKSTART.md) | First-time setup in under 5 minutes |
 | [docs/concepts.md](docs/concepts.md) | Why the playbook exists and how the four components work together |
 | [sandbox/](sandbox/) | Hands-on 45-min exercise teaching the full workflow by doing |
