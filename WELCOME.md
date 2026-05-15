@@ -1,8 +1,14 @@
 # Welcome — From Returning Coder to Agent-Native Builder
 
-You used to ship code. You've been away. You want back in — but this time, working *with* AI agents instead of around them. This doc is your starting kit.
+You used to ship code. You've been away. You don't have time to relearn everything from scratch — you want a sensei that accelerates the rate of learning by orders of magnitude.
 
-**The whole idea:** you don't need to relearn everything yourself. This repo teaches your agent to be a structured engineering partner. You direct in plain English. The agent plans, builds, tests, explains, and remembers. Your judgment matters more than your typing speed.
+That's what this is. **This doc is the intake. Your agent is the sensei.** The repo's rules and skills have already taught the agent how to teach you. Your job is to show up and follow the order.
+
+## Two ground rules for the rest of this onboarding
+
+1. **Claim novice status, out loud.** You haven't coded in years. Don't pretend otherwise — it slows everything down. Say *"explain like I haven't coded in 5 years"* without shame. The rules in this repo have already told your agent to expect exactly this and to meet you there. Asking basic questions does not cost you respect; pretending you remember does.
+
+2. **Trust the order.** The steps below are sequenced for a reason. **Step 3 (the sandbox) is the inflection point** — where everything before it clicks into place. Don't skip it. Don't tell yourself you'll come back to it. You won't, and the rest of the onboarding will land at half-strength.
 
 After your first guided session, you'll see the loop. After a handful of working sessions, it'll feel natural. Promise.
 
@@ -32,7 +38,7 @@ bash ~/ai-dev-playbook/scripts/install-global-safety-net.sh
 bash ~/ai-dev-playbook/scripts/install-aliases.sh
 ```
 
-Both installers are safe for agents to run on your behalf. If anything fails, copy the error into your agent chat and ask: *"Walk me through fixing this. Explain as you go — I'm rusty."*
+Both installers are safe for agents to run on your behalf. **If anything fails, that's your first agent-as-sensei exercise.** Paste the error into a chat with your agent and ask: *"Walk me through fixing this. Explain as you go — I'm rusty."* Don't debug it yourself. The whole point is to feel what it's like to have the agent do the work while you learn.
 
 ---
 
@@ -54,24 +60,26 @@ You're not trying to memorize anything. You're building intuition for the loop.
 
 ---
 
-## Step 3 — Do the hands-on sandbox
+## Step 3 — Do the hands-on sandbox (the most important step in this guide)
 
-The fastest way to feel the workflow is to use it on a throwaway project. The repo ships with one — `sandbox/` says it takes ~45-60 minutes end to end:
+> **Do not skip this.** This is the inflection point. Reading about agent-native development versus *watching the agent plan a task, write a failing test, implement, and close with evidence on your machine* — those are different universes. Every other step in this guide assumes you've done this one.
+
+The repo ships with a throwaway practice project for exactly this purpose. `sandbox/README.md` describes it as a ~45-60 minute exercise:
 
 ```bash
 cd ~/ai-dev-playbook/sandbox/project
 bash ~/ai-dev-playbook/scripts/playbook-init.sh --tool cursor --stealth
 ```
 
-Then open that folder in your IDE and follow [`sandbox/WALKTHROUGH.md`](sandbox/WALKTHROUGH.md). The code is intentionally trivial — the point is to see the agent plan, write tests, implement, and close tasks with evidence. Don't skip this.
+Then open that folder in your IDE and follow [`sandbox/WALKTHROUGH.md`](sandbox/WALKTHROUGH.md). The code is trivial on purpose — the point is the *workflow*. You'll watch the agent plan, claim tasks, write tests first, implement, and close with evidence.
 
-After the sandbox, you'll know exactly what "Planner mode", "Executor mode", "beads", and "scratchpad" mean — because you'll have used all of them.
+When you finish, you'll know what "Planner mode", "Executor mode", "beads", and "scratchpad" actually mean — because you'll have used all of them, not read about them.
 
 ---
 
 ## Step 4 — Start your own project
 
-When you're ready to build something real, paste this prompt into a fresh chat:
+Now that the sandbox has put the loop in your hands, apply it to something you actually care about. Paste this prompt into a fresh chat:
 
 > I want to start a new project: **[describe what you want, e.g. "a CLI that tracks the books I'm reading" or "a small web app that does X"]**.
 >
