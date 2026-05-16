@@ -54,21 +54,6 @@ We adopt **[The Agentic Covenant](https://github.com/gastownhall/beads/blob/main
 
 The Agentic Covenant sits *above* the playbook — it governs the community of people building and using the rules, not the rules themselves.
 
-## For Pryon: thought leadership positioning
-
-The playbook was already positioned as the "discipline layer" for AI-native development at Pryon. Adding governance makes it the complete operating model:
-
-| Layer | What it is | Pryon artifact |
-|---|---|---|
-| **Governance** | How humans and agents are accountable in shared spaces | Agentic Covenant (adopted from beads) |
-| **Discipline** | How agents plan, test, track, and close work | ai-dev-playbook rules |
-| **Onboarding** | How teams get started | agentic-coding |
-| **Tooling** | What tools are allowed | claude-shared |
-
-This is the stack that other organizations are trying to figure out. Most are stuck at "tooling" (which LLM, which IDE plugin). Some have reached "onboarding" (how do we set up projects). Very few have "discipline" (how do agents actually work day-to-day). Almost none have "governance" (who is accountable when things go wrong).
-
-Having all five layers — with governance grounded in the Agentic Covenant — positions Pryon as a thought leader in this space, not just a practitioner.
-
 ## Adopting governance in your project
 
 When you run `playbook-init.sh` to set up a new project, the playbook installs behavioral rules. To add governance:
