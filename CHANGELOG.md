@@ -2,6 +2,27 @@
 
 All notable changes to the playbook rules and scripts. Format: date, affected files, what changed.
 
+Editions are dated (`YYYY-MM`). Methodology evolves organically — there is no API to break — so dates communicate "when this practice snapshot was created" more honestly than semver. The previous semver stream (`v1.x`) is preserved in historical entries.
+
+## 2026-05-16 — 2026-05 edition (public release)
+
+### Public release
+- **LICENSE** (NEW): MIT license added. Repo is now MIT-licensed for open reuse.
+- **VERSION**: Switched from semver (`1.2.0`) to dated edition (`2026-05`). Scripts continue to read the file as-is; `sync-rules.sh --version v2026-05` works against the corresponding git tag.
+
+### Brand & URL canonicalization
+- **README.md** opening: Rewritten from "AI-native development methodology — rules, skills, and scripts" parts-list framing to transformation framing ("Your coding agent does whatever you've taught it. This is the curriculum."). Matches WELCOME.md's practitioner voice. Install command moved above the agent-protocol discoverability story.
+- **Canonical URL**: All public-facing files (README.md, QUICKSTART.md, AGENTS.md, scripts/playbook-init.sh, global-safety-net/*.md) now point at `https://github.com/kevglynn/ai-dev-playbook` as the primary clone URL. WELCOME.md was already using GitHub; this removes the split-brain.
+
+### Scrubbed for public release
+- **examples/** (DELETED): 8 internal-project scan analysis artifacts removed.
+- **docs/** (8 files DELETED): Internal pitch/demo material removed — stringer-workflow-deck.html, ai-dev-game-presentation.html, org-agentic-dev-operating-model.html, solutions-tech-pod-agentic-dev-framework.html, ecosystem-integration.md, integration-faq.md, confluence-orientation-draft.md, demo-run-of-show.md.
+- **docs/README.md, docs/governance.md, docs/adoption-guide.md**: Internal brand framing removed from kept docs.
+- **PLAN.md, CHANGELOG.md, CODE_OF_CONDUCT.md, README.md**: Residual internal brand framing scrubbed from public-facing language while preserving historical truth in changelog entries.
+
+### Why
+The repo was already publicly readable on GitHub (mirror of Bitbucket) without a license and with internal entity names embedded in examples/, docs/, and prose. This edition makes the public repo intentionally public: licensed, scrubbed of internal references, and positioned for practitioners rather than as an internal-tool-that-leaked.
+
 ## 2026-05-08 — v1.2.0
 
 ### Rules

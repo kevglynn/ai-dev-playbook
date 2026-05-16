@@ -1,18 +1,14 @@
 # ai-dev-playbook
 
-AI-native development methodology — rules, skills, and scripts for working with coding agents across Cursor and Claude Code.
+Your coding agent does whatever you've taught it. This is the curriculum.
 
-> **Returning to coding after some time away?** Start with **[WELCOME.md](WELCOME.md)** — an agent-driven onboarding path designed for folks who used to code and want to come back as agent-native builders. Hand it to anyone you want to bring into this style of working.
+Most agents drift after a few sessions — they re-explain the workflow on every chat, skip tests when pressed, ship without evidence anything works, and lose context between conversations. The playbook fixes that. Point an agent at any repo and it gets a structured operating model: how to plan before it codes, how to track its own tasks (via [beads](https://github.com/gastownhall/beads)), how to write failing tests first, how to escalate instead of hallucinating, and how to capture knowledge that survives context loss.
 
-## Point an agent at any repo
+Works across Cursor and Claude Code. MIT-licensed.
 
-The playbook is installed, set up, and used by agents. After a one-time per-machine install:
+> **Returning to coding after some time away?** Start with **[WELCOME.md](WELCOME.md)** — an agent-driven onboarding path for people who used to ship code and want to come back as agent-native builders.
 
-- In any repo, tell your agent **"use the playbook."** It reads the agent-protocol block in your global rules, runs `playbook-doctor.sh --agent`, and branches on the exit code — offering bootstrap, sync, or update with your consent.
-- In any un-bootstrapped git repo, the agent prompts at session start: *"This project isn't bootstrapped with the ai-dev-playbook. Run init, skip, or add to ignore?"*
-- Bootstrapped repos carry an `AGENTS.md` pointing any agent (Cursor, Claude Code, Codex, Copilot, future) at the setup, the rules, and the doctor. Discovery is automatic.
-
-One-time machine setup:
+## Install (one time, per machine)
 
 ```bash
 git clone https://github.com/kevglynn/ai-dev-playbook ~/ai-dev-playbook
@@ -21,6 +17,14 @@ bash ~/ai-dev-playbook/scripts/install-aliases.sh              # pbi, pbd shell 
 ```
 
 Both installers are non-interactive and safe for agents to run on your behalf. See [QUICKSTART.md](QUICKSTART.md) for the full setup.
+
+## Use it in any repo
+
+After install, the playbook is operated by agents:
+
+- In any repo, tell your agent **"use the playbook."** It reads the agent-protocol block in your global rules, runs `playbook-doctor.sh --agent`, and branches on the exit code — offering bootstrap, sync, or update with your consent.
+- In any un-bootstrapped git repo, the agent prompts at session start: *"This project isn't bootstrapped with the ai-dev-playbook. Run init, skip, or add to ignore?"*
+- Bootstrapped repos carry an `AGENTS.md` pointing any agent (Cursor, Claude Code, Codex, Copilot, future) at the setup, the rules, and the doctor. Discovery is automatic.
 
 ## What's here
 
