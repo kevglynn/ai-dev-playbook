@@ -26,6 +26,6 @@ If `"${AI_DEV_PLAYBOOK:-$HOME/ai-dev-playbook}"` does not exist, tell the
 user to clone the playbook first:
 
 > The ai-dev-playbook is not installed at `~/ai-dev-playbook`. Clone it
-> with: `git clone https://bitbucket.org/pryoninc/ai-dev-playbook ~/ai-dev-playbook`
+> with: `git clone https://github.com/kevglynn/ai-dev-playbook ~/ai-dev-playbook`
 
 Do not re-ask in the same session after the user answers.

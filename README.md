@@ -15,7 +15,7 @@ The playbook is installed, set up, and used by agents. After a one-time per-mach
 One-time machine setup:
 
 ```bash
-git clone https://bitbucket.org/pryoninc/ai-dev-playbook ~/ai-dev-playbook
+git clone https://github.com/kevglynn/ai-dev-playbook ~/ai-dev-playbook
 bash ~/ai-dev-playbook/scripts/install-global-safety-net.sh    # per-machine agent rule blocks
 bash ~/ai-dev-playbook/scripts/install-aliases.sh              # pbi, pbd shell aliases
 ```
@@ -64,7 +64,7 @@ Optional user-level Cursor Settings UI rule for personal conventions (e.g., "alw
 
 ### Quick start (recommended)
 ```bash
-git clone https://bitbucket.org/pryoninc/ai-dev-playbook ~/ai-dev-playbook
+git clone https://github.com/kevglynn/ai-dev-playbook ~/ai-dev-playbook
 cd /path/to/your/project
 bash ~/ai-dev-playbook/scripts/playbook-init.sh
 ```
@@ -153,7 +153,7 @@ The setup script is pure shell (no `python3` or `bd` binary required). Validated
 | [docs/rule-effectiveness-scorecard.md](docs/rule-effectiveness-scorecard.md) | Measuring whether rules change agent behavior |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to propose and contribute changes |
 | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | The Agentic Covenant — governance for human-agent collaboration |
-| [docs/governance.md](docs/governance.md) | How governance fits into the playbook and positions Pryon as a thought leader |
+| [docs/governance.md](docs/governance.md) | How governance fits into the playbook — shared accountability for human-agent collaboration |
 | [CHANGELOG.md](CHANGELOG.md) | What changed and when |
 
 ## Versioning

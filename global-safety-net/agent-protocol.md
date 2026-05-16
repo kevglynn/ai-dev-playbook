@@ -20,6 +20,6 @@ If the user invokes the playbook ("use the playbook", "bootstrap this repo",
 
 4. Never run bootstrap, sync, or update silently. Always ask before making changes that modify the project or `~/.playbook-sync-targets`.
 
-5. If `"${AI_DEV_PLAYBOOK:-$HOME/ai-dev-playbook}"` does not exist on this machine, instruct the user to clone the playbook: `git clone https://bitbucket.org/pryoninc/ai-dev-playbook ~/ai-dev-playbook`. Do not attempt to clone on behalf of the user without explicit consent.
+5. If `"${AI_DEV_PLAYBOOK:-$HOME/ai-dev-playbook}"` does not exist on this machine, instruct the user to clone the playbook: `git clone https://github.com/kevglynn/ai-dev-playbook ~/ai-dev-playbook`. Do not attempt to clone on behalf of the user without explicit consent.
 
 The canonical playbook location is `${AI_DEV_PLAYBOOK:-$HOME/ai-dev-playbook}`.

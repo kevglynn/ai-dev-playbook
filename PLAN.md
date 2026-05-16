@@ -28,7 +28,7 @@ success_criteria:
 
 ## Vision
 
-This repo is the single distributable package for AI-native development at Pryon. It contains the shared agent rules, automation scripts, and documentation that make agentic development repeatable across teams, repos, and tools. The goal is: a new team member clones this repo, runs the sync script, and has a working agentic dev environment with quality guardrails, task tracking, and worktree support — no tribal knowledge required.
+This repo is the single distributable package for AI-native development. It contains the shared agent rules, automation scripts, and documentation that make agentic development repeatable across teams, repos, and tools. The goal is: a new team member clones this repo, runs the sync script, and has a working agentic dev environment with quality guardrails, task tracking, and worktree support — no tribal knowledge required.
 
 ## Workstreams
 
@@ -114,11 +114,11 @@ Agent skills are reusable capability packages. The playbook should curate a libr
 
 ### 8. Governance and thought leadership (new)
 
-The playbook now adopts the **Agentic Covenant** — an open source Code of Conduct for human-agent collaboration, created by the beads project. This positions Pryon's agentic development framework as a complete operating model (governance + discipline + onboarding + tooling), not just a set of rules.
+The playbook now adopts the **Agentic Covenant** — an open source Code of Conduct for human-agent collaboration, created by the beads project. This makes the playbook a complete operating model (governance + discipline + onboarding + tooling), not just a set of rules.
 
 | Artifact | Status |
 |----------|--------|
-| `CODE_OF_CONDUCT.md` | Shipping — adopts Agentic Covenant v1.0 with Pryon customizations |
+| `CODE_OF_CONDUCT.md` | Shipping — adopts Agentic Covenant v1.0 with light project customizations |
 | `docs/governance.md` | Shipping — connects governance to the playbook, positions thought leadership |
 | `docs/ecosystem-integration.md` | Updated — governance added as the top layer in the four-repo stack |
 | `docs/concepts.md` | Updated — governance is now the fifth component |
@@ -133,7 +133,7 @@ The playbook now adopts the **Agentic Covenant** — an open source Code of Cond
 - **Disclosure safe harbor** and `Assisted-by` convention (from the Linux kernel, via beads)
 - **ZFC (Zero Framework Cognition)** — keep smarts in models, keep orchestration dumb
 
-**Next:** Consider distributing `CODE_OF_CONDUCT.md` via `playbook-init.sh` alongside rules. Consider an Agentic Covenant adoption guide for Pryon project repos. Consider a blog post or internal presentation on governance as thought leadership.
+**Next:** Consider distributing `CODE_OF_CONDUCT.md` via `playbook-init.sh` alongside rules. Consider an Agentic Covenant adoption guide for project repos. Consider a blog post on governance as a layer of the agentic operating model.
 
 ### 7. Cross-tool rule support (`ai-dev-playbook-vwq`)
 

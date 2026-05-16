@@ -97,7 +97,7 @@ fi
 
 if [ ! -d "$PLAYBOOK_ROOT/cursor/rules" ]; then
   echo "✗ Playbook repo not found at $PLAYBOOK_ROOT"
-  echo "  Fix: git clone https://bitbucket.org/pryoninc/ai-dev-playbook ~/ai-dev-playbook"
+  echo "  Fix: git clone https://github.com/kevglynn/ai-dev-playbook ~/ai-dev-playbook"
   errors=$((errors + 1))
 else
   echo "✓ Playbook repo at $PLAYBOOK_ROOT"
@@ -342,7 +342,7 @@ render_playbook_agents_section() {
 $agents_begin
 ## ai-dev-playbook
 
-This project follows the [ai-dev-playbook](https://bitbucket.org/pryoninc/ai-dev-playbook) — rules, skills, and scripts for working with coding agents.
+This project follows the [ai-dev-playbook](https://github.com/kevglynn/ai-dev-playbook) — rules, skills, and scripts for working with coding agents.
 
 **Rules location:** \`.cursor/rules/*.mdc\` (Cursor) and/or \`.claude/rules/*.md\` (Claude Code). Synced from \`\${AI_DEV_PLAYBOOK:-\$HOME/ai-dev-playbook}\`. Do not edit in place.
 
@@ -365,7 +365,7 @@ bash "\${AI_DEV_PLAYBOOK:-\$HOME/ai-dev-playbook}/scripts/sync-rules.sh"
 
 **Install playbook on a new machine:**
 \`\`\`bash
-git clone https://bitbucket.org/pryoninc/ai-dev-playbook ~/ai-dev-playbook
+git clone https://github.com/kevglynn/ai-dev-playbook ~/ai-dev-playbook
 bash ~/ai-dev-playbook/scripts/install-global-safety-net.sh   # per-machine, once
 \`\`\`
 

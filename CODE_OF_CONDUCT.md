@@ -37,12 +37,12 @@ The Agentic Covenant's three principles align directly with the playbook's philo
 
 ## Reporting
 
-Report conduct issues to the playbook maintainers. For Pryon-internal projects, use the team's existing escalation path. For the playbook repo itself, contact Kevin Glynn directly.
+Report conduct issues to the playbook maintainers. For internal-team projects, use the team's existing escalation path. For the playbook repo itself, contact Kevin Glynn directly.
 
 ## Full text
 
 The complete Agentic Covenant is maintained upstream at [gastownhall/beads](https://github.com/gastownhall/beads/blob/main/CODE_OF_CONDUCT.md). This project adopts it in full, with the following customizations:
 
-- **Enforcement contact**: Playbook maintainers (internal Pryon channels)
+- **Enforcement contact**: Playbook maintainers
 - **Rate limits**: As defined in the upstream Agentic Covenant defaults (3 open PRs per principal, 5/day)
 - **Scope**: All playbook community spaces — Bitbucket repo, Jira PC project, Confluence ADC space, and Slack channels
