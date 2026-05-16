@@ -21,7 +21,6 @@ This repo is the **single distributable package for AI-native development**. Its
 - **`docs/stringer-workflow-deck.html`** — HTML slide deck
 - **`docs/solutions-tech-pod-agentic-dev-framework.html`** — HTML slide deck
 - **`docs/org-agentic-dev-operating-model.html`** — HTML slide deck
-- **`examples/`** — Stringer analysis artifacts on real Pryon repos
 
 ### Scripts and Automation (current state)
 - **`scripts/sync-rules.sh`** — multi-format rule sync with `--check`, `--local`, `--format`

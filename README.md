@@ -60,10 +60,6 @@ Optional user-level Cursor Settings UI rule for personal conventions (e.g., "alw
 | `sync-cursor-rules.sh` | **Deprecated** — prints migration instructions, then syncs. Use `sync-rules.sh` instead. |
 | `setup-worktree.sh` | Creates `.beads/redirect` so worktrees share the main repo's beads database. Runs automatically via IDE hooks or manually. |
 
-### `examples/`
-
-Real-world analysis artifacts demonstrating the Stringer scan-to-beads pipeline on Pryon repos.
-
 ## Setup
 
 ### Quick start (recommended)

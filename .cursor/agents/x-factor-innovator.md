@@ -13,7 +13,6 @@ This repo is the **single distributable package for AI-native development** at a
 - **Multi-format sync** (`scripts/sync-rules.sh`) distributing rules to project repos for both Cursor and Claude Code
 - **Worktree + beads integration** (`scripts/setup-worktree.sh`) sharing a single beads DB across git worktrees
 - **Documentation and decks** (`docs/`) for executive buy-in and team orientation
-- **Stringer analysis examples** (`examples/`) — real scan-to-beads pipeline demonstrations
 
 ### The Playbook's Core Value Proposition
 A new team member clones this repo, runs sync, and gets a working agentic dev environment with quality guardrails, task tracking, and worktree support — no tribal knowledge required.
