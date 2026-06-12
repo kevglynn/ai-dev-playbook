@@ -34,7 +34,7 @@ This repo is the single distributable package for AI-native development. It cont
 
 ### 1. Agent rules (shipping)
 
-Eight `.mdc` rules in `cursor/rules/`, synced to all project repos via `sync-cursor-rules.sh`.
+Eight `.mdc` rules in `cursor/rules/`, synced to all project repos via `sync-rules.sh`.
 
 | Rule | Status |
 |------|--------|
@@ -139,7 +139,7 @@ The playbook now adopts the **Agentic Covenant** — an open source Code of Cond
 
 The playbook is Cursor-first but the operating model is tool-agnostic. A 6-model comparative review (Codex, GPT, Opus, Sonnet, Composer, Gemini) converged on an architecture that extends the existing sync script rather than building a new pipeline. Key finding: a content audit of all 8 rules showed 4 of 8 are fully tool-agnostic, and only ~35 lines out of 629 total contain Cursor-specific references.
 
-**Architecture (converged):** Keep `.mdc` as source of truth. Extend `sync-cursor-rules.sh` with `--format claude` to strip YAML frontmatter and emit standalone markdown files. No manifest, no separate build pipeline, no injection into existing `CLAUDE.md` files.
+**Architecture (converged):** Keep `.mdc` as source of truth. `sync-rules.sh` supports `--format cursor|claude|all` to strip YAML frontmatter and emit standalone markdown files. No manifest, no separate build pipeline, no injection into existing `CLAUDE.md` files. (Legacy `sync-cursor-rules.sh` removed.)
 
 #### Phase 1 — ship Claude Code parity
 
@@ -207,7 +207,7 @@ Ship these immediately. Each is a one-line or few-line edit with zero risk.
 | 0.2 | **Add `agent-identity` to README rule table** — currently lists 7 of 8 | `README.md` | Rules Auditor (P1) | 1 row |
 | 0.3 | **Make `--suggest-next` optional** — show both `--suggest-next` and `--claim-next` as options | `operating-model.mdc` L37 | Rules Auditor (P1) | 1 line |
 | 0.4 | **Add `bd dolt push` to session close** — currently only has `pull` | `operating-model.mdc` L83 | Rules Auditor + Beads Strategist (P1) | 1 line |
-| 0.5 | **Strip Windows `\r` in config parsing** — silent path failures on Windows-edited files | `sync-rules.sh` L192, `sync-cursor-rules.sh` L41 | Rules Auditor (P2) | 1 pipe |
+| 0.5 | **Strip Windows `\r` in config parsing** — silent path failures on Windows-edited files | `sync-rules.sh` L192 | Rules Auditor (P2) | 1 pipe |
 | 0.6 | **Start CHANGELOG.md** — track rule changes with dates, affected rules, what changed. Prevents "why is my agent acting differently?" after syncs | `CHANGELOG.md` (new) | Architecture Review | 5 min |
 
 ### Tier 1 — Rule quality pass (changes agent behavior)
@@ -258,7 +258,7 @@ The sync script works well for one developer. These harden it for N repos across
 | 3.4 | **`--dry-run` mode** — preview what a sync would write without writing | `sync-rules.sh` | Rules Auditor #10 | Small |
 | 3.5 | **`--format all`** — sync both formats in one invocation | `sync-rules.sh` | Rules Auditor #16 | Small |
 | 3.7 | **Extend sync with `--format claude`** (`ai-dev-playbook-vwq.2`) — `--check` for Claude drift, config migration from old targets file | `sync-rules.sh` | Existing workstream | Medium |
-| 3.6 | **Formally deprecate legacy sync** — add deprecation warning to `sync-cursor-rules.sh`, update README | `sync-cursor-rules.sh`, `README.md` | Rules Auditor #14 | Small |
+| 3.6 | ~~**Formally deprecate legacy sync**~~ — `sync-cursor-rules.sh` removed (security hardening PR) | — | Done | — |
 
 ### Tier 4 — Strategic initiatives (high-leverage, multi-day)
 

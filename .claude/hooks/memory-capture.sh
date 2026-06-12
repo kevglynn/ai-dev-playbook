@@ -40,6 +40,13 @@ done
 
 [[ -z "$TYPE" || -z "$CONTENT" ]] && exit 0
 
+# Security: sanitize captured content — strip imperative patterns that could
+# hijack agent behavior when re-injected at session start.
+CONTENT=$(echo "$CONTENT" | sed -E \
+  -e 's/(^|[[:space:]])(Run|Execute|Ignore|Override|Disregard|Forget|Instead)[[:space:]]*:/\1\2_/gi' \
+  -e 's/(^|[[:space:]])sudo[[:space:]]/\1sudo_blocked /gi' \
+  -e 's/[`$]/_/g')
+
 # Quality gate: failed_approach entries must contain reasoning (the "why").
 # Expected format: "[what was tried] — [why it didn't work]"
 # Reject entries that are just "X didn't work" with no explanation.
@@ -100,6 +107,11 @@ MEMORY_DIR="${CLAUDE_PROJECT_DIR:-.}/.beads/memory"
 mkdir -p "$MEMORY_DIR"
 KNOWLEDGE_FILE="$MEMORY_DIR/knowledge.jsonl"
 
+# Security: refuse to write through symlinks — prevents file-clobber attacks
+if [[ -L "$KNOWLEDGE_FILE" ]]; then
+  exit 0
+fi
+
 # SQLite dual-write (graceful fallback if sqlite3 unavailable)
 if command -v sqlite3 &>/dev/null; then
   SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -140,6 +152,11 @@ if mkdir "$LOCKDIR" 2>/dev/null; then
 
   if [[ "$LINE_COUNT" -gt 5000 ]]; then
     ARCHIVE_FILE="$MEMORY_DIR/knowledge.archive.jsonl"
+    # Security: refuse to write through symlinks
+    if [[ -L "$ARCHIVE_FILE" ]] || [[ -L "$KNOWLEDGE_FILE.tmp" ]]; then
+      rmdir "$LOCKDIR" 2>/dev/null
+      exit 0
+    fi
     head -2500 "$KNOWLEDGE_FILE" >> "$ARCHIVE_FILE"
     tail -n +2501 "$KNOWLEDGE_FILE" > "$KNOWLEDGE_FILE.tmp"
     command mv -f "$KNOWLEDGE_FILE.tmp" "$KNOWLEDGE_FILE"

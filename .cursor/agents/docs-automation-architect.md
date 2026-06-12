@@ -24,7 +24,6 @@ This repo is the **single distributable package for AI-native development**. Its
 
 ### Scripts and Automation (current state)
 - **`scripts/sync-rules.sh`** — multi-format rule sync with `--check`, `--local`, `--format`
-- **`scripts/sync-cursor-rules.sh`** — legacy Cursor-only sync
 - **`scripts/setup-worktree.sh`** — beads redirect for worktrees
 - **`.cursor/worktrees.json`** — postCreate hook for worktree setup
 

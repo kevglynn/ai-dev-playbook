@@ -15,6 +15,16 @@
 #   kb_sync DB_PATH MEMORY_DIR     - Incremental sync from JSONL + first-time beads import
 #
 
+# Sanitize content: strip imperative patterns that could hijack agent behavior
+# when recalled at session start. Shared by kb_sync and callers.
+kb_sanitize() {
+  local text="$1"
+  echo "$text" | sed -E \
+    -e 's/(^|[[:space:]])(Run|Execute|Ignore|Override|Disregard|Forget|Instead)[[:space:]]*:/\1\2_/gi' \
+    -e 's/(^|[[:space:]])sudo[[:space:]]/\1sudo_blocked /gi' \
+    -e 's/[`$]/_/g'
+}
+
 # Create knowledge.db with FTS5 schema if missing
 kb_ensure_db() {
   local DB_PATH="$1"
@@ -199,10 +209,11 @@ kb_sync() {
 
         TYPE=$(echo "$PREFIX" | tr '[:upper:]' '[:lower:]')
         CONTENT=$(echo "$COMMENT_TEXT" | sed "s/^${PREFIX}:[[:space:]]*//" | head -c 2048)
+        CONTENT=$(kb_sanitize "$CONTENT")
         SLUG=$(echo "$CONTENT" | head -c 60 | tr '[:upper:]' '[:lower:]' | tr -cs 'a-z0-9' '-' | sed 's/^-//;s/-$//')
         KEY="${TYPE}-${SLUG}"
 
-        kb_insert "$DB_PATH" "$KEY" "$TYPE" "$CONTENT" "backfill" "" "$(date +%s)" "$ISSUE_ID"
+        kb_insert "$DB_PATH" "$KEY" "$TYPE" "$CONTENT" "backfill:bd-comments" "" "$(date +%s)" "$ISSUE_ID"
       done
     fi
 
@@ -242,6 +253,7 @@ _kb_sync_jsonl() {
 
     TYPE=$(echo "$LINE" | jq -r '.type // ""' 2>/dev/null)
     CONTENT=$(echo "$LINE" | jq -r '.content // ""' 2>/dev/null)
+    CONTENT=$(kb_sanitize "$CONTENT")
     SOURCE=$(echo "$LINE" | jq -r '.source // ""' 2>/dev/null)
     TAGS_TEXT=$(echo "$LINE" | jq -r '(.tags // []) | join(" ")' 2>/dev/null)
     TS=$(echo "$LINE" | jq -r '.ts // 0' 2>/dev/null)

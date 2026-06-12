@@ -12,7 +12,6 @@ This repo is the **single distributable package for AI-native development** at a
 - **`cursor/rules/*.mdc`** (source of truth) — 8 rule files with YAML frontmatter
 - **`claude/rules/*.md`** (generated) — same content, frontmatter stripped, via `sync-rules.sh --format claude`
 - **`scripts/sync-rules.sh`** — multi-format sync to target repos + worktrees
-- **`scripts/sync-cursor-rules.sh`** — deprecated (legacy Cursor-only sync)
 - **`scripts/setup-worktree.sh`** — beads redirect for shared DB in worktrees
 - **`scripts/playbook-init.sh`** — one-command project bootstrap (rules, hooks, beads, scratchpad, AGENTS.md)
 - **`scripts/playbook-doctor.sh`** — diagnose setup health (human + `--agent` mode with structured exit codes)

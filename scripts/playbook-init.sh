@@ -59,7 +59,22 @@ if ! mkdir "$LOCKDIR" 2>/dev/null; then
   echo "Another playbook-init is running for this project. Exiting."
   exit 1
 fi
-trap 'rmdir "$LOCKDIR" 2>/dev/null' EXIT
+
+# ---------- Security helpers ----------
+
+# Secure temp file for error capture (mode 600, unpredictable name)
+CP_ERR_FILE="$(mktemp "${TMPDIR:-/tmp}/playbook-init.XXXXXX")"
+chmod 600 "$CP_ERR_FILE"
+trap 'rmdir "$LOCKDIR" 2>/dev/null; rm -f "$CP_ERR_FILE"' EXIT
+
+# Refuse to write through symlinks. Usage: assert_not_symlink <path> <label>
+assert_not_symlink() {
+  local path="$1" label="${2:-$1}"
+  if [[ -L "$path" ]]; then
+    echo "✗ Security: refusing to write through symlink: $label → $(readlink "$path")" >&2
+    exit 1
+  fi
+}
 
 echo "=== Playbook Init: $(basename "$PROJECT_ROOT") ==="
 echo ""
@@ -151,16 +166,14 @@ echo ""
 if [[ "$TOOL" == "cursor" || "$TOOL" == "both" ]]; then
   dest="$PROJECT_ROOT/.cursor/rules"
   mkdir -p "$dest"
-  # Guard cp explicitly: set -e + an empty source glob or read-only
-  # destination would otherwise abort the script mid-bootstrap with no
-  # diagnostic and a misleading "0 rules" summary.
-  if ! cp "$PLAYBOOK_ROOT/cursor/rules/"*.mdc "$dest/" 2>/tmp/playbook-init.cp.err; then
+  for f in "$PLAYBOOK_ROOT/cursor/rules/"*.mdc; do
+    assert_not_symlink "$dest/$(basename "$f")" ".cursor/rules/$(basename "$f")"
+  done
+  if ! cp "$PLAYBOOK_ROOT/cursor/rules/"*.mdc "$dest/" 2>"$CP_ERR_FILE"; then
     echo "✗ Failed to copy Cursor rules → $dest"
-    sed 's/^/    /' /tmp/playbook-init.cp.err 2>/dev/null
-    rm -f /tmp/playbook-init.cp.err
+    sed 's/^/    /' "$CP_ERR_FILE" 2>/dev/null
     exit 1
   fi
-  rm -f /tmp/playbook-init.cp.err
   count=$(ls -1 "$dest/"*.mdc 2>/dev/null | wc -l | tr -d ' ')
   echo "✓ Copied $count Cursor rules → .cursor/rules/"
 fi
@@ -168,13 +181,14 @@ fi
 if [[ "$TOOL" == "claude" || "$TOOL" == "both" ]]; then
   dest="$PROJECT_ROOT/.claude/rules"
   mkdir -p "$dest"
-  if ! cp "$PLAYBOOK_ROOT/claude/rules/"*.md "$dest/" 2>/tmp/playbook-init.cp.err; then
+  for f in "$PLAYBOOK_ROOT/claude/rules/"*.md; do
+    assert_not_symlink "$dest/$(basename "$f")" ".claude/rules/$(basename "$f")"
+  done
+  if ! cp "$PLAYBOOK_ROOT/claude/rules/"*.md "$dest/" 2>"$CP_ERR_FILE"; then
     echo "✗ Failed to copy Claude rules → $dest"
-    sed 's/^/    /' /tmp/playbook-init.cp.err 2>/dev/null
-    rm -f /tmp/playbook-init.cp.err
+    sed 's/^/    /' "$CP_ERR_FILE" 2>/dev/null
     exit 1
   fi
-  rm -f /tmp/playbook-init.cp.err
   count=$(ls -1 "$dest/"*.md 2>/dev/null | wc -l | tr -d ' ')
   echo "✓ Copied $count Claude Code rules → .claude/rules/"
 fi
@@ -189,19 +203,20 @@ if [[ "$TOOL" == "claude" || "$TOOL" == "both" ]]; then
 
   if [ -d "$hooks_src" ]; then
     mkdir -p "$hooks_dest"
-    # Backup existing settings.json if present
+    assert_not_symlink "$settings_dest" ".claude/settings.json"
+    for f in "$hooks_src"/*.sh; do
+      assert_not_symlink "$hooks_dest/$(basename "$f")" ".claude/hooks/$(basename "$f")"
+    done
     if [ -f "$settings_dest" ]; then
       command cp -f "$settings_dest" "${settings_dest}.bak"
       echo "  ↳ backed up existing settings.json"
     fi
-    if ! command cp -f "$settings_src" "$settings_dest" 2>/tmp/playbook-init.cp.err \
-       || ! command cp -f "$hooks_src"/*.sh "$hooks_dest/" 2>>/tmp/playbook-init.cp.err; then
+    if ! command cp -f "$settings_src" "$settings_dest" 2>"$CP_ERR_FILE" \
+       || ! command cp -f "$hooks_src"/*.sh "$hooks_dest/" 2>>"$CP_ERR_FILE"; then
       echo "✗ Failed to copy Claude hooks/settings.json → $hooks_dest"
-      sed 's/^/    /' /tmp/playbook-init.cp.err 2>/dev/null
-      rm -f /tmp/playbook-init.cp.err
+      sed 's/^/    /' "$CP_ERR_FILE" 2>/dev/null
       exit 1
     fi
-    rm -f /tmp/playbook-init.cp.err
     chmod +x "$hooks_dest"/*.sh
     hooks_count=$(ls -1 "$hooks_dest/"*.sh 2>/dev/null | wc -l | tr -d ' ')
     echo "✓ Copied $hooks_count Claude Code hooks + settings.json → .claude/"
@@ -301,6 +316,7 @@ if [ -f "$coc_src" ]; then
   if [ -f "$coc_dest" ]; then
     echo "✓ CODE_OF_CONDUCT.md already exists (not overwriting)"
   else
+    assert_not_symlink "$coc_dest" "CODE_OF_CONDUCT.md"
     cp -f "$coc_src" "$coc_dest"
     echo "✓ Copied CODE_OF_CONDUCT.md (Agentic Covenant)"
   fi
@@ -314,6 +330,7 @@ if [ -f "$pr_template_src" ]; then
     echo "✓ PR template already exists (not overwriting)"
   else
     mkdir -p "$PROJECT_ROOT/.github"
+    assert_not_symlink "$pr_template_dest" ".github/pull_request_template.md"
     cp -f "$pr_template_src" "$pr_template_dest"
     echo "✓ Copied PR template with Assisted-by disclosure"
   fi

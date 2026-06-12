@@ -61,7 +61,6 @@ Optional user-level Cursor Settings UI rule for personal conventions (e.g., "alw
 | `install-global-safety-net.sh` | One-time per-machine install. Writes marker-delimited blocks into `~/CLAUDE.md` (`agent-identity`, `session-start` bootstrap check, `agent-protocol`) and generates a Cursor user-rules paste snippet. Content lives in `global-safety-net/*.md` — add a file + registry entry to add a concern. Supports `--check`, `--uninstall`, `--print-cursor-snippet`. |
 | `install-aliases.sh` | One-time per-machine install. Writes `~/.playbook-aliases.sh` and adds a single guarded source line to `~/.zshrc` / `~/.bashrc`. Installs `pbi` (init), `pbd` (doctor), and `AI_DEV_PLAYBOOK` env var. Non-interactive; safe for agents. |
 | `sync-rules.sh` | Multi-format rule sync. `--format cursor\|claude\|all` (also accepts `both` as an alias for `all`). Supports `--check` (drift), `--local` (in-repo generation), `--dry-run` (preview). Safe-by-default: locally modified files are backed up to `*.<ts>.bak` before being overwritten; `--unsafe` disables to silently overwrite. Validates targets, cleans stale files, survives per-target errors. |
-| `sync-cursor-rules.sh` | **Deprecated** — prints migration instructions, then syncs. Use `sync-rules.sh` instead. |
 | `setup-worktree.sh` | Creates `.beads/redirect` so worktrees share the main repo's beads database. Runs automatically via IDE hooks or manually. |
 
 ## Setup
