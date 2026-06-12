@@ -1,26 +1,30 @@
 # ai-dev-playbook
 
-AI-native development methodology — rules, skills, and scripts for working with coding agents across Cursor and Claude Code.
+Your coding agent does whatever you've taught it. This is the curriculum.
 
-> **Returning to coding after some time away?** Start with **[WELCOME.md](WELCOME.md)** — an agent-driven onboarding path designed for folks who used to code and want to come back as agent-native builders. Hand it to anyone you want to bring into this style of working.
+Most agents drift after a few sessions — they re-explain the workflow on every chat, skip tests when pressed, ship without evidence anything works, and lose context between conversations. The playbook fixes that. Point an agent at any repo and it gets a structured operating model: how to plan before it codes, how to track its own tasks (via [beads](https://github.com/gastownhall/beads)), how to write failing tests first, how to escalate instead of hallucinating, and how to capture knowledge that survives context loss.
 
-## Point an agent at any repo
+Works across Cursor and Claude Code. MIT-licensed.
 
-The playbook is installed, set up, and used by agents. After a one-time per-machine install:
+> **Returning to coding after some time away?** Start with **[WELCOME.md](WELCOME.md)** — an agent-driven onboarding path for people who used to ship code and want to come back as agent-native builders.
 
-- In any repo, tell your agent **"use the playbook."** It reads the agent-protocol block in your global rules, runs `playbook-doctor.sh --agent`, and branches on the exit code — offering bootstrap, sync, or update with your consent.
-- In any un-bootstrapped git repo, the agent prompts at session start: *"This project isn't bootstrapped with the ai-dev-playbook. Run init, skip, or add to ignore?"*
-- Bootstrapped repos carry an `AGENTS.md` pointing any agent (Cursor, Claude Code, Codex, Copilot, future) at the setup, the rules, and the doctor. Discovery is automatic.
-
-One-time machine setup:
+## Install (one time, per machine)
 
 ```bash
-git clone https://bitbucket.org/pryoninc/ai-dev-playbook ~/ai-dev-playbook
+git clone https://github.com/kevglynn/ai-dev-playbook ~/ai-dev-playbook
 bash ~/ai-dev-playbook/scripts/install-global-safety-net.sh    # per-machine agent rule blocks
 bash ~/ai-dev-playbook/scripts/install-aliases.sh              # pbi, pbd shell aliases
 ```
 
 Both installers are non-interactive and safe for agents to run on your behalf. See [QUICKSTART.md](QUICKSTART.md) for the full setup.
+
+## Use it in any repo
+
+After install, the playbook is operated by agents:
+
+- In any repo, tell your agent **"use the playbook."** It reads the agent-protocol block in your global rules, runs `playbook-doctor.sh --agent`, and branches on the exit code — offering bootstrap, sync, or update with your consent.
+- In any un-bootstrapped git repo, the agent prompts at session start: *"This project isn't bootstrapped with the ai-dev-playbook. Run init, skip, or add to ignore?"*
+- Bootstrapped repos carry an `AGENTS.md` pointing any agent (Cursor, Claude Code, Codex, Copilot, future) at the setup, the rules, and the doctor. Discovery is automatic.
 
 ## What's here
 
@@ -57,18 +61,13 @@ Optional user-level Cursor Settings UI rule for personal conventions (e.g., "alw
 | `install-global-safety-net.sh` | One-time per-machine install. Writes marker-delimited blocks into `~/CLAUDE.md` (`agent-identity`, `session-start` bootstrap check, `agent-protocol`) and generates a Cursor user-rules paste snippet. Content lives in `global-safety-net/*.md` — add a file + registry entry to add a concern. Supports `--check`, `--uninstall`, `--print-cursor-snippet`. |
 | `install-aliases.sh` | One-time per-machine install. Writes `~/.playbook-aliases.sh` and adds a single guarded source line to `~/.zshrc` / `~/.bashrc`. Installs `pbi` (init), `pbd` (doctor), and `AI_DEV_PLAYBOOK` env var. Non-interactive; safe for agents. |
 | `sync-rules.sh` | Multi-format rule sync. `--format cursor\|claude\|all` (also accepts `both` as an alias for `all`). Supports `--check` (drift), `--local` (in-repo generation), `--dry-run` (preview). Safe-by-default: locally modified files are backed up to `*.<ts>.bak` before being overwritten; `--unsafe` disables to silently overwrite. Validates targets, cleans stale files, survives per-target errors. |
-| `sync-cursor-rules.sh` | **Deprecated** — prints migration instructions, then syncs. Use `sync-rules.sh` instead. |
 | `setup-worktree.sh` | Creates `.beads/redirect` so worktrees share the main repo's beads database. Runs automatically via IDE hooks or manually. |
-
-### `examples/`
-
-Real-world analysis artifacts demonstrating the Stringer scan-to-beads pipeline on Pryon repos.
 
 ## Setup
 
 ### Quick start (recommended)
 ```bash
-git clone https://bitbucket.org/pryoninc/ai-dev-playbook ~/ai-dev-playbook
+git clone https://github.com/kevglynn/ai-dev-playbook ~/ai-dev-playbook
 cd /path/to/your/project
 bash ~/ai-dev-playbook/scripts/playbook-init.sh
 ```
@@ -157,7 +156,7 @@ The setup script is pure shell (no `python3` or `bd` binary required). Validated
 | [docs/rule-effectiveness-scorecard.md](docs/rule-effectiveness-scorecard.md) | Measuring whether rules change agent behavior |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to propose and contribute changes |
 | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | The Agentic Covenant — governance for human-agent collaboration |
-| [docs/governance.md](docs/governance.md) | How governance fits into the playbook and positions Pryon as a thought leader |
+| [docs/governance.md](docs/governance.md) | How governance fits into the playbook — shared accountability for human-agent collaboration |
 | [CHANGELOG.md](CHANGELOG.md) | What changed and when |
 
 ## Versioning

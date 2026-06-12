@@ -27,7 +27,7 @@ bash ~/ai-dev-playbook/scripts/sync-rules.sh --format all
 <!-- BEGIN ai-dev-playbook:agents-md -->
 ## ai-dev-playbook
 
-This project follows the [ai-dev-playbook](https://bitbucket.org/pryoninc/ai-dev-playbook) — rules, skills, and scripts for working with coding agents.
+This project follows the [ai-dev-playbook](https://github.com/kevglynn/ai-dev-playbook) — rules, skills, and scripts for working with coding agents.
 
 **Rules location:** `.cursor/rules/*.mdc` (Cursor) and/or `.claude/rules/*.md` (Claude Code). Synced from `${AI_DEV_PLAYBOOK:-$HOME/ai-dev-playbook}`. Do not edit in place.
 
@@ -50,7 +50,7 @@ bash "${AI_DEV_PLAYBOOK:-$HOME/ai-dev-playbook}/scripts/sync-rules.sh"
 
 **Install playbook on a new machine:**
 ```bash
-git clone https://bitbucket.org/pryoninc/ai-dev-playbook ~/ai-dev-playbook
+git clone https://github.com/kevglynn/ai-dev-playbook ~/ai-dev-playbook
 bash ~/ai-dev-playbook/scripts/install-global-safety-net.sh   # per-machine, once
 ```
 

@@ -2,6 +2,27 @@
 
 All notable changes to the playbook rules and scripts. Format: date, affected files, what changed.
 
+Editions are dated (`YYYY-MM`). Methodology evolves organically — there is no API to break — so dates communicate "when this practice snapshot was created" more honestly than semver. The previous semver stream (`v1.x`) is preserved in historical entries.
+
+## 2026-05-16 — 2026-05 edition (public release)
+
+### Public release
+- **LICENSE** (NEW): MIT license added. Repo is now MIT-licensed for open reuse.
+- **VERSION**: Switched from semver (`1.2.0`) to dated edition (`2026-05`). Scripts continue to read the file as-is; `sync-rules.sh --version v2026-05` works against the corresponding git tag.
+
+### Brand & URL canonicalization
+- **README.md** opening: Rewritten from "AI-native development methodology — rules, skills, and scripts" parts-list framing to transformation framing ("Your coding agent does whatever you've taught it. This is the curriculum."). Matches WELCOME.md's practitioner voice. Install command moved above the agent-protocol discoverability story.
+- **Canonical URL**: All public-facing files (README.md, QUICKSTART.md, AGENTS.md, scripts/playbook-init.sh, global-safety-net/*.md) now point at `https://github.com/kevglynn/ai-dev-playbook` as the primary clone URL. WELCOME.md was already using GitHub; this removes the split-brain.
+
+### Scrubbed for public release
+- **examples/** (DELETED): 8 internal-project scan analysis artifacts removed.
+- **docs/** (8 files DELETED): Internal pitch/demo material removed — stringer-workflow-deck.html, ai-dev-game-presentation.html, org-agentic-dev-operating-model.html, solutions-tech-pod-agentic-dev-framework.html, ecosystem-integration.md, integration-faq.md, confluence-orientation-draft.md, demo-run-of-show.md.
+- **docs/README.md, docs/governance.md, docs/adoption-guide.md**: Internal brand framing removed from kept docs.
+- **PLAN.md, CHANGELOG.md, CODE_OF_CONDUCT.md, README.md**: Residual internal brand framing scrubbed from public-facing language while preserving historical truth in changelog entries.
+
+### Why
+The repo was already publicly readable on GitHub (mirror of Bitbucket) without a license and with internal entity names embedded in examples/, docs/, and prose. This edition makes the public repo intentionally public: licensed, scrubbed of internal references, and positioned for practitioners rather than as an internal-tool-that-leaked.
+
 ## 2026-05-08 — v1.2.0
 
 ### Rules
@@ -70,7 +91,7 @@ Agent transcript analysis across multiple projects (dolt, beads-to-linear, heral
 ### Docs
 - **README.md**: Added `install-global-safety-net.sh` to the scripts table. Updated `playbook-doctor.sh` row to mention the new check.
 - **QUICKSTART.md**: New "One-time: install the global safety net" section explaining the workspace-scoping gap honestly and pointing at the installer. Positions the safety net as per-machine belt-and-suspenders for the per-repo `agent-identity.mdc`.
-- **CONTRIBUTING.md**: New "Rule change intake — field lessons" section formalizing how incidents from any repo (Pryon or external) flow into playbook rule changes. Codifies five intake terms (universal form, project-specific patterns stay in the originating repo's `bd memories`, proposal-first, technical attribution in CHANGELOG, tooling enforcement as a separate track) and a rule-worthy vs memory-worthy decision table with examples. Formalizes the ad-hoc pattern that earlier PRs followed instinctively.
+- **CONTRIBUTING.md**: New "Rule change intake — field lessons" section formalizing how incidents from any repo flow into playbook rule changes. Codifies five intake terms (universal form, project-specific patterns stay in the originating repo's `bd memories`, proposal-first, technical attribution in CHANGELOG, tooling enforcement as a separate track) and a rule-worthy vs memory-worthy decision table with examples. Formalizes the ad-hoc pattern that earlier PRs followed instinctively.
 - **docs/proposed-upstream/bd-close-iou-refusal.md**: New — draft feature proposal for the upstream `beads` project to add runtime enforcement of the "no IOU close reasons" policy. Complements the `bead-completion.mdc` rule by proposing that `bd close` scan close reasons for IOU phrases and prompt/refuse. Rule-level policy + tool-level enforcement is the two-layer defense; this artifact captures the tool-level half so it can be filed against the beads project when the operator chooses.
 
 ### Why
@@ -79,7 +100,7 @@ The per-repo `agent-identity.mdc` rule has exactly one failure mode: it doesn't 
 ## 2026-04-21
 
 ### Governance
-- **CODE_OF_CONDUCT.md**: New — adopts The Agentic Covenant v1.0, the first Code of Conduct for human-agent collaboration (upstream: gastownhall/beads). Customized for Pryon internal context.
+- **CODE_OF_CONDUCT.md**: New — adopts The Agentic Covenant v1.0, the first Code of Conduct for human-agent collaboration (upstream: gastownhall/beads). Lightly customized for project context.
 - **docs/governance.md**: New — comprehensive guide connecting governance to the playbook. Positions the four-layer stack (governance + discipline + onboarding + tooling) as thought leadership. Explains Agentic Covenant principles, ZFC alignment, and adoption guide for project repos.
 - **docs/blog-agentic-covenant.md**: New — draft blog post "Every Project Is Writing the Same AI Policy From Scratch." Positions the Agentic Covenant as the answer to defensive AI policies. Ready for Medium/LinkedIn publishing.
 - **docs/illustrations/ai-policy-landscape.html**: New — standalone browser diagram of the AI policy spectrum (BAN→GOVERN) for article screenshots; `?light=1` for light background. **docs/illustrations/README.md** explains usage.

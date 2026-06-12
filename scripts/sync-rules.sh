@@ -224,12 +224,21 @@ cleanup_stale_claude() {
 
 # --- Format-specific sync/check functions ---
 
+# Refuse to write through symlinks. Returns 1 if symlink detected.
+assert_not_symlink() {
+  local path="$1" label="${2:-$1}"
+  if [[ -L "$path" ]]; then
+    echo "  ✗ Security: refusing to write through symlink: $label → $(readlink "$path")" >&2
+    return 1
+  fi
+  return 0
+}
+
 safe_backup() {
   local src_file="$1" dest_file="$2"
+  assert_not_symlink "$dest_file" "$(basename "$dest_file")" || return 1
   if $SAFE_MODE && [ -f "$dest_file" ]; then
     if ! diff -q "$src_file" "$dest_file" > /dev/null 2>&1; then
-      # Timestamped .bak so two consecutive safe-mode syncs with local edits
-      # between them don't silently destroy the user's first backup.
       local ts bak
       ts="$(date +%Y%m%d%H%M%S)"
       bak="${dest_file}.${ts}.bak"
@@ -248,6 +257,7 @@ sync_cursor_to() {
   fi
   mkdir -p "$dest"
   for f in "${MDC_FILES[@]}"; do
+    assert_not_symlink "$dest/$f" "$f" || continue
     safe_backup "$SRC/$f" "$dest/$f"
     cp "$SRC/$f" "$dest/$f"
   done
@@ -263,13 +273,13 @@ sync_claude_to() {
   mkdir -p "$dest"
   for f in "${MDC_FILES[@]}"; do
     local md_name="${f%.mdc}.md"
+    assert_not_symlink "$dest/$md_name" "$md_name" || continue
     if $SAFE_MODE && [ -f "$dest/$md_name" ]; then
       local expected
       expected="$(strip_frontmatter "$SRC/$f" | sed 's/\.mdc/\.md/g')"
       local actual
       actual="$(cat "$dest/$md_name")"
       if [[ "$expected" != "$actual" ]]; then
-        # Timestamped .bak (see safe_backup() rationale).
         local ts bak_name
         ts="$(date +%Y%m%d%H%M%S)"
         bak_name="${md_name}.${ts}.bak"

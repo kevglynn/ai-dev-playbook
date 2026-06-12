@@ -45,7 +45,7 @@ Replace the playbook maintainer contact with your team's escalation path:
 ## Reporting
 
 Report conduct issues to [YOUR TEAM'S CONTACT].
-For Pryon-internal projects, use [YOUR ESCALATION PATH].
+For internal projects, use [YOUR ESCALATION PATH].
 ```
 
 ### Rate limits
