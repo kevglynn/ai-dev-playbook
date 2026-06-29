@@ -11,12 +11,14 @@ set -euo pipefail
 #   ./scripts/playbook-init.sh --tool both         # Set up for both tools
 #   ./scripts/playbook-init.sh --stealth           # Use bd init --stealth (personal repos)
 #   ./scripts/playbook-init.sh --no-hooks          # Skip bd hooks install (default: install)
+#   ./scripts/playbook-init.sh --skills            # Copy skills into .cursor/skills/
 #   ./scripts/playbook-init.sh --help
 
 PLAYBOOK_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 TOOL=""
 STEALTH=false
 NO_HOOKS=false
+SKILLS=false
 PROJECT_ROOT="$(pwd)"
 
 while [[ $# -gt 0 ]]; do
@@ -24,6 +26,7 @@ while [[ $# -gt 0 ]]; do
     --tool)    TOOL="$2"; shift 2 ;;
     --stealth) STEALTH=true; shift ;;
     --no-hooks) NO_HOOKS=true; shift ;;
+    --skills) SKILLS=true; shift ;;
     --help|-h)
       cat <<'EOF'
 One-command project setup for the ai-dev-playbook.
@@ -34,6 +37,7 @@ Options:
   --tool cursor|claude|both   Which tool to set up for (default: ask)
   --stealth                   Use bd init --stealth (for personal repos)
   --no-hooks                  Skip bd hooks install (default: install beads git hooks)
+  --skills                    Copy skill directories from playbook into .cursor/skills/
   --help                      Show this help
 
 Run from the root of the project you want to set up.
@@ -205,6 +209,31 @@ if [[ "$TOOL" == "claude" || "$TOOL" == "both" ]]; then
     chmod +x "$hooks_dest"/*.sh
     hooks_count=$(ls -1 "$hooks_dest/"*.sh 2>/dev/null | wc -l | tr -d ' ')
     echo "✓ Copied $hooks_count Claude Code hooks + settings.json → .claude/"
+  fi
+fi
+
+# ---------- Copy skills (opt-in) ----------
+
+if $SKILLS; then
+  skills_src="$PLAYBOOK_ROOT/skills"
+  skills_dest="$PROJECT_ROOT/.cursor/skills"
+  if [ -d "$skills_src" ]; then
+    mkdir -p "$skills_dest"
+    skills_count=0
+    for skill_dir in "$skills_src"/*/; do
+      [ -d "$skill_dir" ] || continue
+      skill_name="$(basename "$skill_dir")"
+      cp -rf "$skill_dir" "$skills_dest/"
+      echo "  ↳ $skill_name"
+      skills_count=$((skills_count + 1))
+    done
+    if [ "$skills_count" -gt 0 ]; then
+      echo "✓ Copied $skills_count skill(s) → .cursor/skills/"
+    else
+      echo "  (no skill directories found in $skills_src)"
+    fi
+  else
+    echo "  (no skills/ directory in playbook — skipping)"
   fi
 fi
 
@@ -421,6 +450,9 @@ echo "What's ready:"
 echo "  • $(ls -1 "$PROJECT_ROOT/.cursor/rules/"*.mdc 2>/dev/null | wc -l | tr -d ' ') Cursor rules" 2>/dev/null || true
 echo "  • $(ls -1 "$PROJECT_ROOT/.claude/rules/"*.md 2>/dev/null | wc -l | tr -d ' ') Claude rules" 2>/dev/null || true
 echo "  • $(ls -1 "$PROJECT_ROOT/.claude/hooks/"*.sh 2>/dev/null | wc -l | tr -d ' ') Claude hooks + settings.json" 2>/dev/null || true
+if $SKILLS; then
+  echo "  • $(ls -1d "$PROJECT_ROOT/.cursor/skills/"*/ 2>/dev/null | wc -l | tr -d ' ') skills" 2>/dev/null || true
+fi
 echo "  • Beads task tracking (bd list, bd ready, bd create)"
 if $HOOKS_INSTALLED; then
   echo "  • Beads git hooks (bd hooks install — auto-export / sync on commit & push)"
