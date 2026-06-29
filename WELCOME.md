@@ -33,7 +33,7 @@ You need three things on your machine:
 Then clone this playbook and run the per-machine setup:
 
 ```bash
-git clone https://github.com/kevglynn/ai-dev-playbook.git ~/ai-dev-playbook
+git clone https://bitbucket.org/pryoninc/ai-dev-playbook ~/ai-dev-playbook
 bash ~/ai-dev-playbook/scripts/install-global-safety-net.sh
 bash ~/ai-dev-playbook/scripts/install-aliases.sh
 ```

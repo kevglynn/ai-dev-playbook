@@ -39,7 +39,7 @@ Why it matters: agents that plan and execute simultaneously often skip steps, cu
 
 ### 3. Agent rules — quality standards that travel with the repo
 
-Eight markdown files that teach agents how to behave: when to test, how to create well-formed tasks, what to do when stuck, how to review code, and when to write design docs.
+Twelve markdown files that teach agents how to behave: when to test, how to create well-formed tasks, what to do when stuck, how to review code, when to write design docs, how to mark deliberate simplifications, and how to write minimal correct code.
 
 The rules are the same regardless of which AI tool you use (Cursor, Claude Code, or whatever comes next). They sync across all your projects with one command.
 
@@ -53,6 +53,10 @@ The rules are the same regardless of which AI tool you use (Cursor, Claude Code,
 | Worktree awareness | Git worktree isolation, shared beads DB, commit-early discipline |
 | Multi-agent review | Two-tier review: same-model multi-lens + cross-model for structural changes |
 | Agent identity | Describe complexity and risk — never estimate human timelines |
+| Session lifecycle | Mandatory session start/close protocol — `bd prime`, in-progress check, knowledge capture |
+| Parallel subagent safety | Prevents file-edit conflicts between parent agent and running subagents |
+| Defer convention | Mark deliberate simplifications with `defer:` comments: ceiling + upgrade trigger |
+| Ponytail playbook | Lazy senior dev implementation ladder — minimal, correct code before new abstractions |
 
 ### 4. Scratchpad — cross-session memory
 

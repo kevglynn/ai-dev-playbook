@@ -34,7 +34,7 @@ This repo is the single distributable package for AI-native development at Pryon
 
 ### 1. Agent rules (shipping)
 
-Eight `.mdc` rules in `cursor/rules/`, synced to all project repos via `sync-cursor-rules.sh`.
+Twelve `.mdc` rules in `cursor/rules/`, synced to all project repos via `sync-rules.sh` (Cursor and Claude Code formats).
 
 | Rule | Status |
 |------|--------|
@@ -43,9 +43,13 @@ Eight `.mdc` rules in `cursor/rules/`, synced to all project repos via `sync-cur
 | `bead-completion.mdc` | Updated 2026-04-10 — new type evidence table, close shortcuts, memory commands, note/comment |
 | `pragmatic-tdd.mdc` | Updated 2026-04-10 — added spike, story, decision, milestone, epic type policies |
 | `worktree-awareness.mdc` | Updated 2026-04-10 — native bd worktree commands, bd bootstrap, bd doctor --agent |
-| `design-docs.mdc` | Shipping — committed specs for 3+ beads or high-risk areas |
-| `multi-agent-review.mdc` | Shipping — two-tier review protocol |
+| `design-docs.mdc` | Shipping — committed specs for 3+ beads or high-risk areas, includes template |
+| `multi-agent-review.mdc` | Shipping — two-tier review protocol with concrete per-tool dispatch |
 | `agent-identity.mdc` | Shipping — no human-baseline estimation |
+| `session-lifecycle.mdc` | Shipping — mandatory session start/close protocol extracted from operating-model |
+| `parallel-subagent-safety.mdc` | Shipping — blast radius awareness for parent/subagent file conflicts |
+| `defer-convention.mdc` | Shipping — `defer:` comment convention with ceiling + upgrade trigger (ported 2026-06) |
+| `ponytail-playbook.mdc` | Shipping — lazy senior dev implementation ladder for minimal correct code (ported 2026-06) |
 
 **Next:** Cross-tool rule support — see workstream 7.
 
@@ -78,7 +82,7 @@ The playbook needs to be self-explanatory for team members who weren't in the ro
 |------|----------|--------|
 | `ai-dev-playbook-0gi` | P1 | Open — Write onboarding guide for team adoption |
 | `ai-dev-playbook-5vs` | P1 | Open — Set up bd/Jira sync with PC project |
-| `ai-dev-playbook-wv1` | P3 | Open — Add contribution guide for team members |
+| `ai-dev-playbook-wv1` | P3 | Done — `CONTRIBUTING.md` shipped |
 
 ### 5. Rules modernization for bd v1.0.0 (done — `ai-dev-playbook-mvr`)
 
@@ -137,7 +141,7 @@ The playbook now adopts the **Agentic Covenant** — an open source Code of Cond
 
 ### 7. Cross-tool rule support (`ai-dev-playbook-vwq`)
 
-The playbook is Cursor-first but the operating model is tool-agnostic. A 6-model comparative review (Codex, GPT, Opus, Sonnet, Composer, Gemini) converged on an architecture that extends the existing sync script rather than building a new pipeline. Key finding: a content audit of all 8 rules showed 4 of 8 are fully tool-agnostic, and only ~35 lines out of 629 total contain Cursor-specific references.
+The playbook is Cursor-first but the operating model is tool-agnostic. A 6-model comparative review (Codex, GPT, Opus, Sonnet, Composer, Gemini) converged on an architecture that extends the existing sync script rather than building a new pipeline. Key finding: a content audit of all rules showed most are fully tool-agnostic, with only ~35 lines containing Cursor-specific references. Phase 1 is complete — `claude/rules/` is generated and `sync-rules.sh --format claude` is shipping.
 
 **Architecture (converged):** Keep `.mdc` as source of truth. Extend `sync-cursor-rules.sh` with `--format claude` to strip YAML frontmatter and emit standalone markdown files. No manifest, no separate build pipeline, no injection into existing `CLAUDE.md` files.
 
@@ -145,10 +149,10 @@ The playbook is Cursor-first but the operating model is tool-agnostic. A 6-model
 
 | Bead | Task | Status |
 |------|------|--------|
-| `ai-dev-playbook-vwq` | Epic: cross-tool rule support | Open |
-| `ai-dev-playbook-vwq.1` | Content audit + neutralize ~35 Cursor-specific lines across 4 rules; fix frontmatter; generalize references | Open |
-| `ai-dev-playbook-vwq.2` | Extend sync script with `--format claude`; `--check` for Claude drift; config migration | Open (blocked by .1) |
-| `ai-dev-playbook-vwq.3` | Update QUICKSTART.md, README.md for multi-tool story | Open (blocked by .2) |
+| `ai-dev-playbook-vwq` | Epic: cross-tool rule support | Done (Phase 1 complete) |
+| `ai-dev-playbook-vwq.1` | Content audit + neutralize Cursor-specific lines; fix frontmatter; generalize references | ✅ Done — `claude/rules/` generated |
+| `ai-dev-playbook-vwq.2` | Extend sync script with `--format claude`; `--check` for Claude drift; config migration | ✅ Done — `sync-rules.sh` supports all formats |
+| `ai-dev-playbook-vwq.3` | Update QUICKSTART.md, README.md for multi-tool story | ✅ Done — both tools documented |
 
 **Content audit results (6-model verified):**
 
@@ -197,68 +201,62 @@ Decisions made during planning and implementation, with rationale. Newest first.
 
 Source: 4-agent parallel audit (2026-04-14) — rules-auditor, beads-strategist, docs-automation-architect, x-factor-innovator. Each agent read the full repo independently and produced structured findings. Proposals below are deduplicated, dependency-mapped, and prioritized by impact.
 
-### Tier 0 — Quick fixes (< 30 min each, no dependencies)
+### Tier 0 — Quick fixes (done)
 
-Ship these immediately. Each is a one-line or few-line edit with zero risk.
+All shipped.
 
-| # | Fix | File | Source | Effort |
-|---|-----|------|--------|--------|
-| 0.1 | **Fix rule hierarchy** — name all 7 specialized rules, not just 4 | `operating-model.mdc` L10 | Rules Auditor (P0) | 1 line |
-| 0.2 | **Add `agent-identity` to README rule table** — currently lists 7 of 8 | `README.md` | Rules Auditor (P1) | 1 row |
-| 0.3 | **Make `--suggest-next` optional** — show both `--suggest-next` and `--claim-next` as options | `operating-model.mdc` L37 | Rules Auditor (P1) | 1 line |
-| 0.4 | **Add `bd dolt push` to session close** — currently only has `pull` | `operating-model.mdc` L83 | Rules Auditor + Beads Strategist (P1) | 1 line |
-| 0.5 | **Strip Windows `\r` in config parsing** — silent path failures on Windows-edited files | `sync-rules.sh` L192, `sync-cursor-rules.sh` L41 | Rules Auditor (P2) | 1 pipe |
-| 0.6 | **Start CHANGELOG.md** — track rule changes with dates, affected rules, what changed. Prevents "why is my agent acting differently?" after syncs | `CHANGELOG.md` (new) | Architecture Review | 5 min |
+| # | Fix | File | Status |
+|---|-----|------|--------|
+| 0.1 | **Fix rule hierarchy** — name all specialized rules | `operating-model.mdc` | ✅ Done — lists 9 specialized rules |
+| 0.2 | **Add `agent-identity` to README rule table** | `README.md` | ✅ Done |
+| 0.3 | **Make `--suggest-next` optional** — show both `--suggest-next` and `--claim-next` | `operating-model.mdc` | ✅ Done |
+| 0.4 | **Add `bd dolt push` to session close** | `operating-model.mdc` | ✅ Done |
+| 0.5 | **Strip Windows `\r` in config parsing** | `sync-rules.sh` | ✅ Done — `tr -d '\r'` in config parsing |
+| 0.6 | **Start CHANGELOG.md** | `CHANGELOG.md` | ✅ Done |
 
-### Tier 1 — Rule quality pass (changes agent behavior)
+### Tier 1 — Rule quality pass (done)
 
-These directly change how agents think and act. Highest ROI work in the plan — every agent session across every project benefits.
+All shipped. These directly changed how agents think and act.
 
-**File contention note:** Items 1.1, 1.2, 1.3, 1.7, 1.8, 1.10 all modify `operating-model.mdc` — execute sequentially. Items 1.4+1.5 (`beads-quality.mdc`) are sequential with each other but parallel with the operating-model batch. Items 1.6 and 1.9 target separate files and are fully parallel.
+| # | Change | File(s) | Status |
+|---|--------|---------|--------|
+| 1.1 | **Enhanced session protocol** — extracted `session-lifecycle.mdc` + extended start/close in `operating-model.mdc` (memory review, human-flag check, blocked fallback, hygiene) | `session-lifecycle.mdc`, `operating-model.mdc` | ✅ Done |
+| 1.2 | **Status transition decision tree** — "When work can't proceed" lookup table | `operating-model.mdc` | ✅ Done |
+| 1.3 | **Error recovery guidance** — build/test/tool failure + 3+ failed approaches | `operating-model.mdc` | ✅ Done |
+| 1.4 | **Consolidate close evidence** — `beads-quality.mdc` defers to `bead-completion.mdc` | `beads-quality.mdc` | ✅ Done |
+| 1.5 | **Anti-pattern warnings + duplicate-aware creation** — `bd search` before create, 7 anti-patterns | `beads-quality.mdc` | ✅ Done |
+| 1.6 | **Concrete review dispatch** — per-tool launch instructions (Cursor, Claude Code, fallback) | `multi-agent-review.mdc` | ✅ Done |
+| 1.7 | **Epic orchestration with `--graph`** — JSON schema, decomposition heuristics, mid-flight management | `operating-model.mdc` | ✅ Done |
+| 1.8 | **Health cadence protocol** — per-session, per-milestone, pre-PR hygiene schedules | `operating-model.mdc` | ✅ Done |
+| 1.9 | **Design doc template** — markdown template with 5 content areas | `design-docs.mdc` | ✅ Done |
+| 1.10 | **Git conventions** — commit format, branch naming, frequency, force-push policy | `operating-model.mdc` | ✅ Done |
+| 1.11 | **Cross-tool content neutralization** (`ai-dev-playbook-vwq.1`) — `claude/rules/` generated, sync supports `--format claude` | Multiple rules + `sync-rules.sh` | ✅ Done |
 
-**Line budget:** After these changes, `operating-model.mdc` must stay under 250 lines. If it exceeds that, extract error recovery and/or git conventions into standalone rules to prevent agents from TL;DR-ing the file.
+### Tier 2 — Adoption accelerators (mostly done)
 
-| # | Change | File(s) | Source | Effort | Depends on |
-|---|--------|---------|--------|--------|------------|
-| 1.1 | **Enhanced session protocol** — expand start from 4→7 steps (add memory review, human-flag check, blocked fallback) and close from 3→6 steps (add in-progress checkpointing, memory capture, hygiene check) | `operating-model.mdc` | Beads Strategist #1 | Small | 0.4 |
-| 1.2 | **Status transition decision tree** — lookup table for blocked vs deferred vs human vs escalate. Fills the gap where agents either power through or halt entirely | `operating-model.mdc` (new section under Executor) | Beads Strategist #2 | Small | — |
-| 1.3 | **Error recovery guidance** — what to do when builds break, tools fail, or 3+ approaches fail. Currently zero guidance exists | `operating-model.mdc` (new section after Executor) | Rules Auditor #4 | Small | — |
-| 1.4 | **Consolidate close evidence** — remove duplicate evidence requirements from `beads-quality.mdc`, defer to `bead-completion.mdc` (the comprehensive version) | `beads-quality.mdc` L70-85 | Rules Auditor #3 | Small | — |
-| 1.5 | **Anti-pattern warnings + duplicate-aware creation** — `bd search` before `bd create` (with "when to skip" escape hatch for offline/cold-start), taxonomy of beads anti-patterns (explosion, stale accumulation, orphaned in-progress, graph-free multi-bead planning) | `beads-quality.mdc` (new sections) | Beads Strategist #3 | Small | — |
-| 1.6 | **Concrete review dispatch** — show HOW to launch independent review passes per tool (Cursor subagents, Claude Code invocations, fallback sequential) | `multi-agent-review.mdc` (expand after Tier 1 table) | Rules Auditor #8 | Small | — |
-| 1.7 | **Epic orchestration with `--graph`** — JSON schema example, real multi-bead example, decomposition heuristics (3-7 beads/epic, 1 session/bead, max 3 ACs/leaf) | `operating-model.mdc` (new Planner subsection) | Beads Strategist #4 | Medium | — |
-| 1.8 | **Health cadence protocol** — replace "run periodically" with per-session, per-milestone, and pre-PR hygiene schedules with actions on findings | `operating-model.mdc` (replace Project Hygiene section) | Beads Strategist #5 | Small | — |
-| 1.9 | **Design doc template** — markdown template matching the 5 content areas already defined | `design-docs.mdc` | Rules Auditor #12 | Small | — |
-| 1.10 | **Git conventions** — commit message format, branch naming, commit frequency, force-push policy | `operating-model.mdc` (new section) | Rules Auditor #13 | Small | — |
-| 1.11 | **Cross-tool content neutralization** (`ai-dev-playbook-vwq.1`) — neutralize ~35 Cursor-specific lines across 4 rules, fix frontmatter, generalize references | `operating-model.mdc`, `multi-agent-review.mdc`, `worktree-awareness.mdc`, `bead-completion.mdc` | Existing workstream | Small | 1.6 |
+| # | Change | Artifact | Status |
+|---|--------|----------|--------|
+| 2.1 | **`playbook init` script** — one-command project setup | `scripts/playbook-init.sh` | ✅ Done |
+| 2.2 | **`playbook doctor` script** — validates entire setup, CI-friendly exit codes | `scripts/playbook-doctor.sh` | ✅ Done |
+| 2.3 | **Rewrite QUICKSTART.md** — links to init/doctor, prerequisites, verification | `QUICKSTART.md` | ✅ Done |
+| 2.4 | **Concepts guide** — five components, maturity model, how they work together | `docs/concepts.md` | ✅ Done |
+| 2.5 | **Fix stale Confluence draft** | `docs/confluence-orientation-draft.md` | Open — needs rule count update |
+| 2.6 | **Cross-link audit** | All docs | Open |
+| 2.7 | **Update QUICKSTART + README for multi-tool story** (`ai-dev-playbook-vwq.3`) | `QUICKSTART.md`, `README.md` | ✅ Done — both formats documented |
 
-### Tier 2 — Adoption accelerators (changes how easily people adopt)
+### Tier 3 — Script hardening (done)
 
-These target the onboarding funnel. The docs/automation architect found 9 friction points in QUICKSTART.md alone. These proposals eliminate the biggest dropout risks.
+All shipped in `sync-rules.sh`.
 
-| # | Change | Artifact | Source | Effort | Depends on |
-|---|--------|----------|--------|--------|------------|
-| 2.1 | **`playbook init` script** — one-command project setup replacing 7+ manual QUICKSTART steps. Detects OS, checks prerequisites, copies rules, inits beads, creates scratchpad from template, adds to sync targets | `scripts/playbook-init.sh` (new) | Docs Architect #1 | Medium | — |
-| 2.2 | **`playbook doctor` script** — validates entire setup: bd on PATH, rules present + current, beads initialized, scratchpad exists, in sync targets, worktree hook present. Reports fix commands. CI-friendly exit code | `scripts/playbook-doctor.sh` (new) | Docs Architect #2 | Medium | — |
-| 2.3 | **Rewrite QUICKSTART.md** — lead with "why" (move "What you just installed" to top), add prerequisites, link to `playbook init`, add verification via `playbook doctor`, add troubleshooting, add "your first session" | `QUICKSTART.md` | Docs Architect #3 | Small | 2.1, 2.2 |
-| 2.4 | **Concepts guide** — the "aha moment" doc: why unstructured AI chat fails, what beads/Planner-Executor/rules/scratchpad solve, how they work together, crawl/walk/run maturity | `docs/concepts.md` (new) | Docs Architect #4 | Small | — |
-| 2.5 | **Fix stale Confluence draft** — update from "four workflow rules" to 8, resolve GitHub vs Bitbucket URL, add worktree automation, cross-tool support, Claude Code | `docs/confluence-orientation-draft.md` | Docs Architect #6 | Small | — |
-| 2.6 | **Cross-link audit** — add navigation links across all docs (README→QUICKSTART, QUICKSTART→glossary/concepts, docs/README→root README, exec summary→QUICKSTART) | All docs | Docs Architect #5 | Small | 2.4 |
-| 2.7 | **Update QUICKSTART + README for multi-tool story** (`ai-dev-playbook-vwq.3`) — both tools get equal treatment in setup docs | `QUICKSTART.md`, `README.md` | Existing workstream | Small | 2.3, 3.7 |
-
-### Tier 3 — Script hardening (resilience for team-scale usage)
-
-The sync script works well for one developer. These harden it for N repos across a team.
-
-| # | Change | File | Source | Effort |
-|---|--------|------|--------|--------|
-| 3.1 | **Partial failure resilience** — trap per-target errors instead of `set -e` aborting all remaining targets. Report summary at end | `sync-rules.sh` | Rules Auditor #7 | Medium |
-| 3.2 | **Stale file cleanup** — remove target files that no longer exist in source (prevents orphaned rules after renames) | `sync-rules.sh` | Rules Auditor #9 | Medium |
-| 3.3 | **Target validation** — verify target paths exist and are git repos before syncing | `sync-rules.sh` | Rules Auditor #11 | Small |
-| 3.4 | **`--dry-run` mode** — preview what a sync would write without writing | `sync-rules.sh` | Rules Auditor #10 | Small |
-| 3.5 | **`--format all`** — sync both formats in one invocation | `sync-rules.sh` | Rules Auditor #16 | Small |
-| 3.7 | **Extend sync with `--format claude`** (`ai-dev-playbook-vwq.2`) — `--check` for Claude drift, config migration from old targets file | `sync-rules.sh` | Existing workstream | Medium |
-| 3.6 | **Formally deprecate legacy sync** — add deprecation warning to `sync-cursor-rules.sh`, update README | `sync-cursor-rules.sh`, `README.md` | Rules Auditor #14 | Small |
+| # | Change | File | Status |
+|---|--------|------|--------|
+| 3.1 | **Partial failure resilience** — per-target error handling with summary | `sync-rules.sh` | ✅ Done |
+| 3.2 | **Stale file cleanup** — `cleanup_stale_cursor` + `cleanup_stale_claude` remove orphaned rules | `sync-rules.sh` | ✅ Done |
+| 3.3 | **Target validation** — existence + git repo check before syncing | `sync-rules.sh` | ✅ Done |
+| 3.4 | **`--dry-run` mode** — preview without writing | `sync-rules.sh` | ✅ Done |
+| 3.5 | **`--format all`** — sync both formats in one invocation | `sync-rules.sh` | ✅ Done |
+| 3.7 | **Extend sync with `--format claude`** (`ai-dev-playbook-vwq.2`) — `--check` for Claude drift | `sync-rules.sh` | ✅ Done |
+| 3.6 | **Formally deprecate legacy sync** — deprecation warning added | `sync-cursor-rules.sh` | ✅ Done |
 
 ### Tier 4 — Strategic initiatives (high-leverage, multi-day)
 
@@ -266,10 +264,10 @@ These transform the playbook from a distribution mechanism into a learning syste
 
 | # | Initiative | Description | Source | Feasibility | Depends on |
 |---|-----------|-------------|--------|-------------|------------|
-| 4.1 | **Rule Package Manager** | Versioned rule distribution — teams pin to a version, upgrade explicitly, see changelogs. `sync-rules.sh --version`, semver tags, CHANGELOG.md | X-Factor #7 | Easy | Tier 3 |
+| 4.1 | **Rule Package Manager** | ✅ Done — `sync-rules.sh --version`, `--show-version`, semver tags, CHANGELOG.md | X-Factor #7 | Easy | Tier 3 |
 | 4.2 | **Playbook Scorecard** | Auto-generated metrics from beads data — beads created/closed, time-to-close, AC quality, memory capture rate. Outputs markdown/JSON. Answers "is this working?" Manual predecessor: `docs/rule-effectiveness-scorecard.md` (20-item session scorecard, experiment template). Analysis agent: `.cursor/agents/rule-efficacy-analyst.md` (transcript scoring, before/after comparison, rule-level attribution, null result reporting). Scorecard → analyst → automated metrics is the maturity path. | X-Factor #3 | Easy-Medium | — |
 | 4.3 | **Rules as Gates** | Turn rules into CI validators — PRs must reference bead IDs, closes must have evidence, `bd preflight` as pipeline step. Advisory first, blocking later | X-Factor #2 | Medium | 4.1 |
-| 4.4 | **Guided Onboarding Sim** | Sandbox project with pre-loaded beads teaching the full loop by doing. 30-60 min experience exercises TDD, design docs, `bd remember`, dependencies | X-Factor #5 | Medium | Tiers 1-2 |
+| 4.4 | **Guided Onboarding Sim** | ✅ Done — `sandbox/` with `README.md`, `WALKTHROUGH.md`, sample project | X-Factor #5 | Medium | Tiers 1-2 |
 | 4.5 | **Knowledge Mesh** | Cross-project `bd remember` aggregation. Central store ingests memories from all repos. `bd prime` pulls relevant cross-project insights. The 50th project benefits from the first 49 | X-Factor #1 | Medium-Hard | Beads maturity (Tier 1) |
 | 4.6 | **Stringer Live** | Embed Stringer risk signals (churn hotspots, lottery risk, reverted commits) into a rule agents consult before modifying high-risk files | X-Factor #4 | Medium | Stringer output format |
 | 4.7 | **Contextual Rule Activation** | Rules activate based on agent activity (not always-on). Enables 30-50 rules without overwhelming agents. Operating model stays as router | X-Factor #10 | Medium | Larger rule library |
@@ -283,30 +281,27 @@ These workstreams from the previous plan are incorporated into the tiers above o
 
 | Previous item | Status |
 |---------------|--------|
-| Cross-tool rule support — Phase 1 (`ai-dev-playbook-vwq`) | **Placed into tiers** — vwq.1 → 1.11 (content neutralization), vwq.2 → 3.7 (sync `--format claude`), vwq.3 → 2.7 (doc updates) |
+| Cross-tool rule support — Phase 1 (`ai-dev-playbook-vwq`) | **Done** — vwq.1 (content neutralization), vwq.2 (sync `--format claude`), vwq.3 (doc updates) all shipped |
 | Confluence orientation (`ai-dev-playbook-fw6`, `ai-dev-playbook-qiu`) | **fw6 merged into 2.5** (fix staleness). **qiu remains separate** — aspirational rewrite is a distinct deliverable after 2.5 ships |
-| Onboarding guide (`ai-dev-playbook-0gi`) | **Merged into 2.1-2.3** — `playbook init` + `playbook doctor` + QUICKSTART rewrite replace a standalone guide |
+| Onboarding guide (`ai-dev-playbook-0gi`) | **Done** — `playbook-init.sh` + `playbook-doctor.sh` + QUICKSTART rewrite shipped |
 | Jira sync (`ai-dev-playbook-5vs`) | **Unchanged** — P1, blocked on Jira project setup. Feeds into Tier 4 scorecard/gates |
 | Skills library (`ai-dev-playbook-n0v`) | **Unchanged** — P2. Subagents created in this session (`.cursor/agents/`) are the first entries |
-| Contribution guide (`ai-dev-playbook-wv1`) | **Deferred to after Tier 2** — easier to write once onboarding path is solid |
+| Contribution guide (`ai-dev-playbook-wv1`) | **Done** — `CONTRIBUTING.md` shipped |
 | Cross-tool Phase 2 | **Unchanged** — deferred, triggered by need |
 | Advanced beads rules (molecules/formulas/gates) | **Unchanged** — future, triggered by adoption |
 
 ### Execution sequence
 
-```
-Week 1:  Tier 0 (all 6) + Tier 1 batch B (1.4, 1.5, 1.6, 1.9 — separate files, parallelizable)
-Week 2:  Tier 1 batch A (1.1, 1.2, 1.3, 1.7, 1.8, 1.10 — operating-model.mdc, sequential)
-         + 1.11 (cross-tool content neutralization, after 1.6)
-Week 3:  Tier 2.1-2.2 (playbook init + doctor scripts) + 2.4-2.5 (concepts guide, Confluence fix)
-Week 4:  Tier 2.3, 2.6, 2.7 (QUICKSTART rewrite, cross-links, multi-tool docs)
-Week 5:  Tier 3 (script hardening, including 3.7 cross-tool sync — sequential on sync-rules.sh)
-         ── Decision gate: review adoption signal before committing to Tier 4 ──
-Week 6+: Tier 4 (strategic initiatives, 4.1 → 4.2 → 4.3 → 4.4 → 4.5)
-         Items 4.5-4.10 are speculative — go/no-go based on adoption data from 4.2 scorecard
-```
+Tiers 0-3 are complete. Tier 4 is partially done (4.1, 4.4 shipped).
 
-**Note on Tier 1 validation:** After Week 2, run at least one real agent session against the updated rules and compare behavior to pre-update baseline. Capture findings in a `bd note` on the relevant bead.
+```
+Tiers 0-3:  ✅ All done
+Tier 4.1:   ✅ Rule Package Manager (versioning) shipped
+Tier 4.4:   ✅ Guided Onboarding Sim (sandbox) shipped
+Remaining:  Tier 2.5-2.6 (Confluence fix, cross-links)
+            Tier 4.2 (Scorecard), 4.3 (Gates), 4.5-4.10 (strategic)
+            ── Decision gate: review adoption signal before 4.5+ ──
+```
 
 ### Success metrics
 
@@ -314,7 +309,7 @@ Week 6+: Tier 4 (strategic initiatives, 4.1 → 4.2 → 4.3 → 4.4 → 4.5)
 |--------|---------------|---------|---------------------|-----------------|
 | Time to working setup | Time a cold setup from clone to `bd list` working | ~15 min manual | < 2 min (`playbook init`) | < 2 min |
 | Time to first bead | Time from clone to first bead-tracked work item closed | Unknown (baseline needed) | < 1 hour | < 30 min (guided sim) |
-| Rules with numbered per-type steps | Count rules matching `pragmatic-tdd.mdc` structure (concrete steps per bead/work type) | 2 of 8 | 8 of 8 | 8+ |
+| Rules with numbered per-type steps | Count rules matching `pragmatic-tdd.mdc` structure (concrete steps per bead/work type) | 2 of 8 | 12 of 12 | 12+ |
 | Agent error recovery guidance | Count dedicated sections covering failure modes | 0 | 1 section (error recovery + escalation) | + CI gates |
 | Anti-patterns documented | Count named anti-patterns with examples | 0 | 7 | 7 + auto-detected |
 | Onboarding friction points | Repeat docs-architect QUICKSTART walkthrough, count blockers | 9 | < 2 | 0 |

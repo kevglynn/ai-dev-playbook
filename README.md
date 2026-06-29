@@ -40,6 +40,10 @@ Claude Code-compatible `.md` files — same content as Cursor rules with YAML fr
 | `multi-agent-review.mdc` | Two-tier review protocol: same-model multi-lens (autonomous) + cross-model (human-assisted), pattern-level `bd remember` capture |
 | `operating-model.mdc` | Planner/Executor roles, mode switching, scratchpad conventions, beads task tracking, workflow |
 | `agent-identity.mdc` | No human-baseline estimation — describe complexity, scope, and risk instead of timelines |
+| `session-lifecycle.mdc` | Mandatory session start/close protocol: `bd prime`, in-progress check, knowledge capture |
+| `parallel-subagent-safety.mdc` | Prevents file-edit conflicts between parent agent and running subagents — blast radius awareness |
+| `defer-convention.mdc` | Mark deliberate simplifications with `defer:` comments: ceiling + upgrade trigger required |
+| `ponytail-playbook.mdc` | Lazy senior dev implementation ladder — minimal, correct code. Stdlib/native/reuse before new |
 
 ### `cursor/settings-ui/`
 Optional user-level Cursor Settings UI rule for personal conventions (e.g., "always ask before using -force git"). The operating model (Planner/Executor roles, workflow, scratchpad) now lives in `operating-model.mdc` and syncs automatically with all other rules.
