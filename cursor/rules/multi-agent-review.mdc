@@ -43,7 +43,7 @@ After the self-review step, the agent performs **three independent review passes
 |---|---|---|
 | `code-reviewer` | Correctness, edge cases, race conditions, error paths | Logic bugs, state management issues, missing guards |
 | `architect-reviewer` | Pattern consistency, component boundaries, reusability | Architectural drift, duplication, wrong abstractions |
-| `simplify` | Over-engineering, unnecessary complexity, premature abstraction | Gold-plating, dead code, abstractions without consumers |
+| `simplify` | Over-engineering, unnecessary complexity, premature abstraction. Uses structured tags + free-form structural reasoning | Gold-plating, dead code, abstractions without consumers, stdlib replacements, YAGNI violations |
 
 ### How to launch review passes
 
@@ -61,6 +61,26 @@ Each review pass must include:
 3. The **bead type** (feature/refactor/bug) to calibrate review depth
 4. The **shared components** the change depends on (so reviewers can check integration)
 5. A **brief change summary** (what was done, what the goals were)
+
+### Simplify lens: structured output guidance
+
+The simplify lens produces two sections in its output:
+
+**Section 1 — Tagged findings (line-level).** One line per finding:
+`<file>:L<line>: <tag> <what>. <replacement>.`
+
+Tags:
+- `delete:` dead code, unused flexibility, speculative feature. Replacement: nothing.
+- `stdlib:` hand-rolled logic the standard library ships. Name the stdlib function.
+- `native:` dependency or code doing what the platform already does. Name the feature.
+- `yagni:` abstraction with one implementation, config nobody sets, layer with one caller.
+- `shrink:` same logic, fewer lines. Show the shorter form.
+
+End the tagged section with: `net: -<N> lines possible.` If nothing to cut: `Lean already. Ship.`
+
+**Section 2 — Structural observations (free-form).** After the tagged findings, note any structural concerns that don't reduce to a single line — patterns like "this wrapper shouldn't exist," "the test suite tests upstream behavior not this code," or "this is a tutorial masquerading as an implementation." These observations often represent the highest-value findings and must not be suppressed by the line-level format.
+
+**Scope boundary:** Over-engineering and complexity only. Correctness bugs, security holes, and performance issues are explicitly out of scope — route them to the code-reviewer or architect-reviewer lens.
 
 ### After collecting results
 
